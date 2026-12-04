@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-20",
+  "updated": "2026-12-04",
   "source": "bakery-bot DB nikke_characters.prydwen_tiers.bossing",
   "tiers": {
     "2b": "B",
@@ -30,6 +30,7 @@
     "biscuit": "C",
     "blanc": "A",
     "bready": "A",
+    "bready-santa-stollen": "?",
     "brid": "F",
     "brid-silent-track": "S",
     "centi": "D",
@@ -156,6 +157,7 @@
     "quency": "D",
     "quency-escape-queen": "A",
     "quiry": "E",
+    "quiry-blind-rudolph": "?",
     "ram": "E",
     "rapi": "F",
     "rapi-red-hood": "SS",
@@ -268,6 +270,7 @@
     "ジャッカル": "?",
     "ジュリア": "?",
     "ジル": "?",
+    "スカイ": "?",
     "スターアニス": "?",
     "スノホワ": "?",
     "スノホワ過去": "?",
@@ -382,6 +385,7 @@
     "冬チン": "?",
     "冬ディーゼル": "?",
     "冬ブリッド": "?",
+    "冬ブレッディ": "?",
     "千束": "?",
     "女王マリアン": "?",
     "姫野": "?",

@@ -1,0 +1,569 @@
+{
+  "bready-santa-stollen": {
+    "slug": "bready-santa-stollen",
+    "name": "Bready: Santa Stollen",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/mx-23/cs-98/b2e839922d3a1285c190f32040c29ed5.png",
+    "weapon": "SR",
+    "burst": "II",
+    "burstCooldownSec": 40,
+    "class": "Attacker",
+    "element": "Wind",
+    "manufacturer": "Tetra",
+    "normalAttackMultiplier": 69.04,
+    "coreAttackMultiplier": 200,
+    "ammo": 6,
+    "reloadFrames": 141,
+    "chargeFrames": 60,
+    "chargeMultiplier": 250,
+    "hitsPerShot": 1,
+    "rl3": null,
+    "releaseDate": null,
+    "burstGaugePerShot": 2.8,
+    "treasure": false,
+    "skills": {
+      "skill1": "■ Activates at the start of battle and when Full Burst ends.\nTasting Time\nFunction: Bready tastes her allies and then creates gifts according to their current HP.\nEffect 1: Creates as many gifts as there are allies with 50% or more HP. Affects self.\nGift (Lovely Present): Elemental Advantage Attack Damage ▲ 10%. This effect is continuous and cannot be removed. Up to 5 of these gifts can be created.\nEffect 2: Creates as many gifts as there are allies with less than 50% HP. Affects self.\nGift (Healing Present): Restores HP equal to 2.12% of attack damage. This effect is continuous and cannot be removed. Up to 5 of these gifts can be created.\n■ Activates when entering Full Burst while this unit is in a Gift state. Affects all allies.\nRed Flavor: ATK ▲ 4.88% of the skill user's ATK x Gift (Lovely Present) count. Lasts for 10 sec.\nGreen Flavor: Restores HP equal to 10.81% of the skill user's final max HP x Gift (Healing Present) count.\nCancels Gift (Lovely Present).\nCancels Gift (Healing Present).",
+      "skill2": "■ Activates when Full Charge is maintained for 0.5 or more sec while this unit is in the Gift (Healing Present) state. Affects all allies.\nIndomitability for 2 sec. Activates once per battle.\n■ Activates when entering Burst Stage 2. Affects self.\nGingerbread Cookies: Attack Damage ▲ 10% for 25 sec. Max number of Gingerbread Cookies: 10. This effect cannot be removed.\n■ Activates when using Burst Skill while having the max number of Gingerbread Cookies. Affects all allies.\nRe-enters Burst Stage 2.\n■ Activates when entering Burst Stage 2. Affects all Wind Code allies.\nElemental Advantage Attack Damage ▲ 10% for 25 sec. Stacks up to 4 times.",
+      "burst": "■ Affects self.\nATK ▲ 60% for 10 sec.\n■ Affects all enemies.\nDeals 1100% of final ATK x number of Gingerbread Cookies as additional damage.\nCancels Gingerbread Cookies."
+    },
+    "role": {
+      "weapon": {
+        "shot_id": 1052201,
+        "shot_detail": {
+          "id": 1052201,
+          "damage": 6904,
+          "max_ammo": 6,
+          "shake_id": 2,
+          "ShakeType": "Fire_SR",
+          "box_width": 0,
+          "fire_type": "Instant",
+          "zoom_rate": 30,
+          "box_height": 0,
+          "input_type": "UP",
+          "shot_count": 1,
+          "ShakeWeight": 120,
+          "attack_type": "Metal",
+          "camera_work": "camera_work_01",
+          "charge_time": 100,
+          "fire_timing": 0,
+          "penetration": 0,
+          "reload_time": 200,
+          "shot_timing": "Concurrence",
+          "spot_radius": 0,
+          "weapon_type": "SR",
+          "is_targeting": false,
+          "muzzle_count": 1,
+          "rate_of_fire": 60,
+          "name_localkey": "Sniper Rifle",
+          "prefer_target": "Back",
+          "reload_bullet": 10000,
+          "counter_enermy": "Metal_Type",
+          "multi_aim_range": 0,
+          "spot_last_delay": 20,
+          "core_damage_rate": 20000,
+          "end_rate_of_fire": 60,
+          "spot_first_delay": 20,
+          "center_shot_count": 0,
+          "reload_start_ammo": 5,
+          "full_charge_damage": 25000,
+          "multi_target_count": 0,
+          "spot_radius_object": 0,
+          "prefer_target_arena": "ReverseSlotOrder",
+          "burst_energy_pershot": 28000,
+          "description_localkey": "■ Affects target(s).\n<color=#00AEFF>Deals {damage}% of ATK as damage.\nCharge Time: {charge_time} sec.\nFull Charge Damage: {full_charge_damage}% of damage.\nDeals {core_damage_rate}% damage when attacking core.</color>",
+          "maintain_fire_stance": 0,
+          "spot_explosion_range": 0,
+          "use_function_id_list": [0],
+          "accuracy_change_speed": 0,
+          "hurt_function_id_list": [0],
+          "spot_projectile_speed": 0,
+          "accuracy_change_pershot": 0,
+          "prefer_target_condition": "None",
+          "rate_of_fire_reset_time": 0,
+          "full_charge_burst_energy": 25000,
+          "end_accuracy_circle_scale": 10,
+          "auto_accuracy_change_speed": 0,
+          "rate_of_fire_change_pershot": 0,
+          "start_accuracy_circle_scale": 10,
+          "target_burst_energy_pershot": 56000,
+          "auto_accuracy_change_pershot": 0,
+          "prefer_target_condition_arena": "None",
+          "auto_end_accuracy_circle_scale": 10,
+          "auto_start_accuracy_circle_scale": 10
+        },
+        "bonusrange_max": 100,
+        "bonusrange_min": 45
+      },
+      "burstMeta": {
+        "burst_duration": 1000,
+        "use_burst_skill": "Step2",
+        "burst_apply_delay": 1,
+        "change_burst_step": "Step3"
+      },
+      "skillDetails": {
+        "skill1_id": 2522101,
+        "skill2_id": 2522201,
+        "skill1_table": "StateEffect",
+        "skill2_table": "StateEffect",
+        "skill1_detail": {
+          "id": 2522101,
+          "icon": "icn_skill_heal_01",
+          "group_id": 25221,
+          "skill_level": 1,
+          "name_localkey": "Merry Delivery",
+          "next_level_id": 2522102,
+          "level_up_cost_id": 30102,
+          "description_localkey": "■ Activates at the start of battle and when Full Burst ends.\n<color=#00AEFF>Tasting Time\nFunction: Bready tastes her allies and then creates <word_group=10112>gifts</word_group> according to their current HP.\nEffect 1: Creates as many gifts as there are allies with {description_value_01}% or more HP. Affects self.\n<word_group=10112>Gift</word_group> (Lovely Present): <word_group=10009>Elemental Advantage Attack Damage</word_group> ▲ {description_value_02}%. This effect is continuous and cannot be removed. Up to {description_value_03} of these gifts can be created.\nEffect 2: Creates as many gifts as there are allies with less than {description_value_01}% HP. Affects self.\n<word_group=10112>Gift</word_group> (Healing Present): Restores HP equal to {description_value_04}% of attack damage. This effect is continuous and cannot be removed. Up to {description_value_05} of these gifts can be created.</color>\n■ Activates when entering Full Burst while this unit is in a <word_group=10112>Gift</word_group> state. Affects all allies.\n<color=#00AEFF>Red Flavor: ATK ▲ {description_value_06}% of the skill user's ATK x <word_group=10112>Gift</word_group> (Lovely Present) count. Lasts for {description_value_07} sec.\nGreen Flavor: Restores HP equal to {description_value_08}% of the skill user's <word_group=10025>final</word_group> max HP x <word_group=10112>Gift</word_group> (Healing Present) count.\n<word_group=10101>Cancels</word_group> <word_group=10112>Gift</word_group> (Lovely Present).\n<word_group=10101>Cancels</word_group> <word_group=10112>Gift</word_group> (Healing Present).</color>",
+          "description_value_list": [
+            {
+              "description_value": [
+                "50",
+                "50",
+                "50",
+                "50",
+                "50",
+                "50",
+                "50",
+                "50",
+                "50",
+                "50"
+              ]
+            },
+            {
+              "description_value": [
+                "5.5",
+                "6",
+                "6.5",
+                "7",
+                "7.5",
+                "8",
+                "8.5",
+                "9",
+                "9.5",
+                "10"
+              ]
+            },
+            {
+              "description_value": [
+                "5",
+                "5",
+                "5",
+                "5",
+                "5",
+                "5",
+                "5",
+                "5",
+                "5",
+                "5"
+              ]
+            },
+            {
+              "description_value": [
+                "2.12",
+                "2.12",
+                "2.12",
+                "2.12",
+                "2.12",
+                "2.12",
+                "2.12",
+                "2.12",
+                "2.12",
+                "2.12"
+              ]
+            },
+            {
+              "description_value": [
+                "5",
+                "5",
+                "5",
+                "5",
+                "5",
+                "5",
+                "5",
+                "5",
+                "5",
+                "5"
+              ]
+            },
+            {
+              "description_value": [
+                "2.44",
+                "2.71",
+                "2.98",
+                "3.25",
+                "3.52",
+                "3.8",
+                "4.07",
+                "4.34",
+                "4.61",
+                "4.88"
+              ]
+            },
+            {
+              "description_value": [
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10"
+              ]
+            },
+            {
+              "description_value": [
+                "6.39",
+                "6.88",
+                "7.37",
+                "7.86",
+                "8.35",
+                "8.84",
+                "9.34",
+                "9.83",
+                "10.32",
+                "10.81"
+              ]
+            },
+            {},
+            {},
+            {}
+          ],
+          "info_description_localkey": "Skill 1"
+        },
+        "skill2_detail": {
+          "id": 2522201,
+          "icon": "icn_skill_atkup_01",
+          "group_id": 25222,
+          "skill_level": 1,
+          "name_localkey": "Miracle Delivery",
+          "next_level_id": 2522202,
+          "level_up_cost_id": 30202,
+          "description_localkey": "■ Activates when Full Charge is maintained for {description_value_01} or more sec while this unit is in the <word_group=10112>Gift</word_group> (Healing Present) state. Affects all allies.\n<color=#00AEFF><word_group=10006>Indomitability</word_group> for {description_value_02} sec. Activates once per battle.</color>\n■ Activates when entering Burst Stage 2. Affects self.\n<color=#00AEFF>Gingerbread Cookies: Attack Damage ▲ {description_value_03}% for {description_value_07} sec. Max number of Gingerbread Cookies: {description_value_04}. This effect cannot be removed.</color>\n■ Activates when using Burst Skill while having the max number of Gingerbread Cookies. Affects all allies.\n<color=#00AEFF><word_group=10002>Re-enters Burst</word_group> Stage 2.</color>\n■ Activates when entering Burst Stage 2. Affects all Wind Code allies.\n<color=#00AEFF><word_group=10009>Elemental Advantage Attack Damage</word_group> ▲ {description_value_05}% for {description_value_08} sec. Stacks up to {description_value_06} times.</color>",
+          "description_value_list": [
+            {
+              "description_value": [
+                "0.5",
+                "0.5",
+                "0.5",
+                "0.5",
+                "0.5",
+                "0.5",
+                "0.5",
+                "0.5",
+                "0.5",
+                "0.5"
+              ]
+            },
+            {
+              "description_value": [
+                "2",
+                "2",
+                "2",
+                "2",
+                "2",
+                "2",
+                "2",
+                "2",
+                "2",
+                "2"
+              ]
+            },
+            {
+              "description_value": [
+                "5.5",
+                "6",
+                "6.5",
+                "7",
+                "7.5",
+                "8",
+                "8.5",
+                "9",
+                "9.5",
+                "10"
+              ]
+            },
+            {
+              "description_value": [
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10"
+              ]
+            },
+            {
+              "description_value": [
+                "5",
+                "5.56",
+                "6.11",
+                "6.67",
+                "7.22",
+                "7.78",
+                "8.33",
+                "8.89",
+                "9.44",
+                "10"
+              ]
+            },
+            {
+              "description_value": [
+                "4",
+                "4",
+                "4",
+                "4",
+                "4",
+                "4",
+                "4",
+                "4",
+                "4",
+                "4"
+              ]
+            },
+            {
+              "description_value": [
+                "25",
+                "25",
+                "25",
+                "25",
+                "25",
+                "25",
+                "25",
+                "25",
+                "25",
+                "25"
+              ]
+            },
+            {
+              "description_value": [
+                "25",
+                "25",
+                "25",
+                "25",
+                "25",
+                "25",
+                "25",
+                "25",
+                "25",
+                "25"
+              ]
+            },
+            {},
+            {},
+            {}
+          ],
+          "info_description_localkey": "Skill 2"
+        },
+        "ulti_skill_id": 1522301,
+        "ulti_skill_detail": {
+          "id": 1522301,
+          "icon": "icn_skill_c522_ult",
+          "group_id": 15223,
+          "shake_id": 1,
+          "skill_type": "SetBuff",
+          "attack_type": "Wind",
+          "skill_level": 1,
+          "counter_type": "Metal_Type",
+          "duration_type": "None",
+          "name_localkey": "Sweet Present",
+          "next_level_id": 1522302,
+          "prefer_target": "Random",
+          "resource_name": "c522_ulti",
+          "duration_value": 0,
+          "skill_cooltime": 2000,
+          "level_up_cost_id": 30302,
+          "skill_value_data": [
+            {
+              "skill_value": 0,
+              "skill_value_type": "None"
+            },
+            {
+              "skill_value": 1,
+              "skill_value_type": "Integer"
+            },
+            {
+              "skill_value": 100,
+              "skill_value_type": "Integer"
+            },
+            {
+              "skill_value": 0,
+              "skill_value_type": "None"
+            },
+            {
+              "skill_value": 0,
+              "skill_value_type": "None"
+            }
+          ],
+          "prefer_target_arena": "None",
+          "skill_cooltime_list": [
+            2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000
+          ],
+          "description_localkey": "■ Affects self.\n<color=#00AEFF>ATK ▲ {description_value_01}% for {description_value_02} sec.</color>\n■ Affects all enemies.\n<color=#00AEFF>Deals {description_value_03}% of <word_group=10025>final</word_group> ATK x number of Gingerbread Cookies as additional damage.\n<word_group=10101>Cancels</word_group> Gingerbread Cookies.</color>",
+          "description_value_list": [
+            {
+              "description_value": [
+                "35.45",
+                "38.18",
+                "40.91",
+                "43.64",
+                "46.36",
+                "49.09",
+                "51.82",
+                "54.55",
+                "57.27",
+                "60"
+              ]
+            },
+            {
+              "description_value": [
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10"
+              ]
+            },
+            {
+              "description_value": [
+                "550",
+                "611.11",
+                "672.22",
+                "733.33",
+                "794.44",
+                "855.56",
+                "916.67",
+                "977.78",
+                "1038.89",
+                "1100"
+              ]
+            },
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {}
+          ],
+          "prefer_target_condition": "None",
+          "info_description_localkey": "Burst Skill",
+          "after_use_function_id_list": [
+            152230101, 152230102, 152230103, 152230104
+          ],
+          "after_hurt_function_id_list": [0],
+          "before_use_function_id_list": [0],
+          "before_hurt_function_id_list": [0],
+          "prefer_target_condition_arena": "None"
+        }
+      },
+      "statScaling": {
+        "grow_grade": 352202,
+        "grade_core_id": 1,
+        "stat_enhance_id": 5102,
+        "stat_enhance_detail": {
+          "id": 5102,
+          "core_hp": 200,
+          "grade_hp": 3000,
+          "core_attack": 200,
+          "grade_ratio": 200,
+          "core_defence": 200,
+          "grade_attack": 20,
+          "grade_defence": 100,
+          "core_bio_resist": 0,
+          "grade_bio_resist": 0,
+          "core_metal_resist": 0,
+          "core_energy_resist": 0,
+          "grade_metal_resist": 0,
+          "grade_energy_resist": 0
+        }
+      },
+      "element": {
+        "element_id": [300001],
+        "element_details": [
+          {
+            "id": 300001,
+            "element": "Wind",
+            "group_id": 5000003,
+            "element_icon": "icn_element_wind",
+            "weak_element_id": 100001,
+            "element_desc_localekey": "Injects Code: A.N.M.I. to all iron-type enemies, dealing 10% additional damage.",
+            "element_name_localekey": "Wind",
+            "element_code_name_localekey": "Code: A.N.M.I."
+          }
+        ]
+      },
+      "piece": {
+        "piece_id": 5100522,
+        "piece_detail": {
+          "id": 5100522,
+          "class": "Attacker",
+          "order": 52200,
+          "use_id": 0,
+          "use_type": "None",
+          "item_rare": "SSR",
+          "item_type": "Piece",
+          "stack_max": 9999999,
+          "use_value": 0,
+          "corporation": "TETRA",
+          "resource_id": 522,
+          "item_sub_type": "CharacterPiece",
+          "name_localkey": "Bready: Santa Stollen's Spare Body",
+          "use_limit_count": false,
+          "inventory_filter": ["etc"],
+          "description_localkey": "Used for a Nikke's Limit Break.\nSpare Bodies for a fully enhanced Nikke will be converted into Body Labels."
+        }
+      },
+      "meta": {
+        "id": 352201,
+        "class": "Attacker",
+        "order": 10146,
+        "name_code": 5189,
+        "corporation": "TETRA",
+        "resource_id": 522,
+        "name_localkey": "Bready: Santa Stollen",
+        "original_rare": "SSR",
+        "critical_ratio": 1500,
+        "category_type_1": "None",
+        "category_type_2": "None",
+        "category_type_3": "None",
+        "critical_damage": 15000,
+        "eff_category_type": "Walk",
+        "eff_category_value": 0
+      }
+    },
+    "generatorSupported": false,
+    "simSupported": false,
+    "baseStats": {
+      "hp": 13500,
+      "atk": 600,
+      "def": 76,
+      "core": {
+        "hp": 200,
+        "atk": 200,
+        "def": 200
+      },
+      "grade": {
+        "hp": 3000,
+        "atk": 20,
+        "def": 100,
+        "ratio": 200
+      },
+      "critRate": 15,
+      "maxLevel": 1400,
+      "critDamage": 150,
+      "resourceId": 522
+    }
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-20",
+  "updated": "2026-12-04",
   "generated": "scripts/build-archetype-tags.ts",
   "source": "data/characters.json — skill prose only (skills.skill1/skill2/burst); role.* datamine ignored",
   "policy": "Archetype tags for Team Builder filtering. Derived deterministically from kit prose by scripts/build-archetype-tags.ts (re-run as a sweep with --write). The prose is split on the \"■\" block marker and each block's \"Affects …\" target is read, so an ally ATK ▲ tags `buffer` while an enemy ATK ▼ tags `debuffer`. Stat/damage buffer-family tags match a buff on self OR allies (a self-only buffer still carries its specific family tag); the umbrella `buffer` tag is the exception — it is ally-facing, so a unit whose stat buffs only reach itself does not carry `buffer`. Burst-support, ally-filter and role tags stay ally-facing. Each tag carries a `group` for the UI filter panel. Manual edits are allowed for edge cases but will be overwritten by the next --write sweep; to make a change stick, adjust the rule in build-archetype-tags.ts. See docs/data/archetype-tags.md.",
@@ -336,6 +336,14 @@
       "debuffer",
       "sustained-damage",
       "distributed-damage"
+    ],
+    "bready-santa-stollen": [
+      "buffer",
+      "attack-buffer",
+      "ele-buffer",
+      "burst-stage",
+      "healer",
+      "invulnerability"
     ],
     "brid": ["attack-buffer"],
     "brid-silent-track": ["buffer", "attack-buffer", "ele-buffer", "debuffer"],
@@ -734,6 +742,7 @@
       "healer",
       "debuffer"
     ],
+    "quiry-blind-rudolph": ["attack-buffer", "ele-buffer"],
     "ram": ["buffer", "def-buffer", "hp-buffer", "shield", "debuffer"],
     "rapi": ["attack-buffer", "taunt"],
     "rapi-red-hood": [
@@ -752,6 +761,16 @@
       "parts-buffer",
       "sustained-buffer",
       "sustained-damage"
+    ],
+    "red-hood": [
+      "buffer",
+      "attack-buffer",
+      "def-buffer",
+      "charge-buffer",
+      "charge-damage-buffer",
+      "incoming-healing-buffer",
+      "taunt",
+      "pierce"
     ],
     "rei": ["burst-gauge-buffer", "taunt"],
     "rei-ayanami": ["buffer", "attack-buffer", "ele-buffer", "shield"],

@@ -20,6 +20,17 @@ const SYNERGY_HEADERS = {
   Authorization: 'Bearer dummy-key',
 };
 
+// Fields only the curated `attributes` blob supplies (roledata / defaults are the fallback). A row
+// that had the blob on the previous sync and has lost it keeps these — see the carry-forward in main.
+const CARRIED_CURATED: (keyof CharacterData)[] = [
+  'weapon',
+  'burst',
+  'class',
+  'element',
+  'manufacturer',
+  'rl3',
+];
+
 // The DB matched these slugs to the PLAIN synergy entry, but the Treasure (宝)
 // entry is the kit players actually run (favorite-item upgrade of the same
 // unit). Re-point them and prefer the API's skill text over the DB's.
@@ -68,6 +79,8 @@ const BURST_STEP_BY_STAGE: Record<string, string> = {
   Step1: 'I',
   Step2: 'II',
   Step3: 'III',
+  // red-hood bursts at every stage; her curated `burst` is 'Λ'.
+  AllStep: 'Λ',
 };
 
 const titleCase = (s: string) => s.charAt(0) + s.slice(1).toLowerCase();
@@ -84,6 +97,14 @@ const MANUAL_RELEASE_DATES: Record<string, string> = {
   // Released 2026-09-03 (Fandom wiki + the blablalink roster seed the same day); Synergy has no
   // row yet, so the date is hand-carried like yukiko's until the API path takes over.
   'drake-great-villain': '2026-09-03',
+  // Synergy HAS rows for these (ids 225–229, first banner start), but bakery-bot's Synergy link is
+  // broken upstream (see the carry-forward in main), so the API path can't reach them. Remove once
+  // the DB rows carry synergy_id again.
+  'rapunzel-sanctuary': '2026-10-29',
+  'marian-queen': '2026-10-29',
+  'scarlet-goddeath': '2026-11-05',
+  sky: '2026-11-19',
+  'bready-santa-stollen': '2026-12-03',
 };
 
 // Shape of the DB's nikke_characters.sheet_data jsonb (the community Tsareena build sheet), as
@@ -181,6 +202,22 @@ async function main() {
   // (ambiguity is judged against every unit, not just the kept roster).
   const nick = deriveNicknames(rows);
 
+  // The previous sync's output, read BEFORE it is overwritten — the carry-forward source for a row
+  // that lost its curated/Synergy link (see CARRIED_CURATED below).
+  const prevCharacters: DataFile['characters'] = (() => {
+    try {
+      return JSON.parse(
+        readFileSync(
+          new URL('../../data/characters.json', import.meta.url),
+          'utf8'
+        )
+      ).characters;
+    } catch {
+      return {};
+    }
+  })();
+  const carried: string[] = [];
+
   const characters: DataFile['characters'] = {};
   const skipped: string[] = [];
   const bossingTiers: Record<string, string> = {};
@@ -256,6 +293,18 @@ async function main() {
       isTreasure && synRow?.name
         ? bySynergyName.get(`宝${synRow.name.replace(/^宝/, '')}`)
         : undefined;
+    // Approved nicknames come from the DB aliases, which a row loses (in part — the derived
+    // acronyms go first) together with its curated blob, so an unlinked row keeps its previous
+    // approved set plus anything newly derived. Done here, not in the post-build carry-forward, to
+    // keep the key order.
+    const derivedNicknames = nick.byId[row.id];
+    const prevNicknames =
+      row.attributes == null ? prevCharacters[row.id]?.nicknames : undefined;
+    const nicknames = prevNicknames?.length
+      ? [...new Set([...prevNicknames, ...(derivedNicknames ?? [])])]
+      : derivedNicknames;
+    const nicknamesCarried =
+      JSON.stringify(nicknames) !== JSON.stringify(derivedNicknames);
     const char: CharacterData & { baseStats: any } = {
       slug: row.id,
       name: isTreasure ? `${normalizeName(row.name)} (Treasure)` : row.name,
@@ -323,7 +372,7 @@ async function main() {
         ? wf.burstGaugePerShot
         : (api?.burst_gauge_per_shot ?? null),
       treasure: isTreasure,
-      ...(nick.byId[row.id] ? { nicknames: nick.byId[row.id] } : {}),
+      ...(nicknames ? { nicknames } : {}),
       // Prose now comes from blablalink (DB skill_descriptions) — accurate to the game source.
       // bakery removed attributes.skill*En, so the old `a.skill*En` reads are dead; Synergy stays
       // only as a last-ditch fallback for a unit whose roledata hasn't been fetched. Treasure units
@@ -374,6 +423,44 @@ async function main() {
       simSupported: false,
       baseStats: row.base_stats,
     };
+    // A row that USED to carry the curated `attributes` blob / a Synergy link and no longer does
+    // keeps its previous values for every field only those sources supply. Without this the fields
+    // silently fall back to raw roledata or defaults: on 2026-10-29 bakery-bot's Synergy name
+    // dictionary scrape broke (Synergy renamed its translations asset), its sync re-keyed the
+    // Synergy rows by Japanese name and nulled `attributes` + `synergy_id` on ~200 English rows,
+    // and this sync shipped un-multiplied shotgun reloads (maiden 142 → 61), curated class/element/
+    // manufacturer replaced by roledata (mori, ram, guillotine-winter-slayer), burst cooldowns
+    // swapped (bready, mari), and rl3 / releaseDate / approved nicknames nulled roster-wide. A brand-new unit has no
+    // previous entry and takes the fallbacks as before. Every carried slug is printed below.
+    const prev = prevCharacters[row.id];
+    if (prev) {
+      const fields: (keyof CharacterData)[] = [];
+      if (row.attributes == null) {
+        fields.push(...CARRIED_CURATED);
+        if (!api) {
+          fields.push('burstCooldownSec');
+        }
+      }
+      if (!api) {
+        fields.push('reloadFrames');
+      }
+      if (!char.releaseDate) {
+        fields.push('releaseDate');
+      }
+      let changed = false;
+      for (const f of fields) {
+        if (
+          prev[f] != null &&
+          JSON.stringify(prev[f]) !== JSON.stringify(char[f])
+        ) {
+          (char as any)[f] = prev[f];
+          changed = true;
+        }
+      }
+      if (changed || nicknamesCarried) {
+        carried.push(row.id);
+      }
+    }
     characters[row.id] = char;
     // Tsareena sheet → its own artifact (see the select-list note). Collected HERE, after the skip
     // checks, so the two files always agree on the roster: a slug in tsareena-build.json is always
@@ -509,6 +596,12 @@ async function main() {
   }
   if (skipped.length) {
     console.log('skipped:', skipped.join(', '));
+  }
+  if (carried.length) {
+    console.log(
+      `⚠ carried forward from the previous sync — ${carried.length} row(s) lost their curated ` +
+        `attributes / Synergy link upstream (bakery-bot): ${carried.join(', ')}`
+    );
   }
 }
 

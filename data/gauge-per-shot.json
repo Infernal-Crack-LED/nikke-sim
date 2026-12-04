@@ -168,6 +168,12 @@
     "fullChargeBonus": 250,
     "source": "datamined"
   },
+  "bready-santa-stollen": {
+    "basePerTrigger": 280,
+    "targetPerTrigger": 560,
+    "fullChargeBonus": 250,
+    "source": "datamined"
+  },
   "brid": {
     "basePerTrigger": 20,
     "targetPerTrigger": 40,
@@ -974,6 +980,12 @@
     "fullChargeBonus": 250,
     "source": "datamined"
   },
+  "quiry-blind-rudolph": {
+    "basePerTrigger": 5,
+    "targetPerTrigger": 10,
+    "fullChargeBonus": 0,
+    "source": "datamined"
+  },
   "ram": {
     "basePerTrigger": 280,
     "targetPerTrigger": 560,
@@ -1013,6 +1025,12 @@
   "raven": {
     "basePerTrigger": 140,
     "targetPerTrigger": 280,
+    "fullChargeBonus": 250,
+    "source": "datamined"
+  },
+  "red-hood": {
+    "basePerTrigger": 280,
+    "targetPerTrigger": 560,
     "fullChargeBonus": 250,
     "source": "datamined"
   },

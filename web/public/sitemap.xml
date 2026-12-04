@@ -209,6 +209,10 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://nikkesim.app/unit/bready-santa-stollen</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://nikkesim.app/unit/brid</loc>
     <priority>0.7</priority>
   </url>
@@ -701,6 +705,10 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://nikkesim.app/unit/quiry-blind-rudolph</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://nikkesim.app/unit/ram</loc>
     <priority>0.7</priority>
   </url>
@@ -726,6 +734,10 @@
   </url>
   <url>
     <loc>https://nikkesim.app/unit/raven</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nikkesim.app/unit/red-hood</loc>
     <priority>0.7</priority>
   </url>
   <url>

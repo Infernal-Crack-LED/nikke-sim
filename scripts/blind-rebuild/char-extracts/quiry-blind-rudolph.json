@@ -1,0 +1,502 @@
+{
+  "quiry-blind-rudolph": {
+    "slug": "quiry-blind-rudolph",
+    "name": "Quiry: Blind Rudolph",
+    "imageUrl": "https://sg-tools-cdn.blablalink.com/qs-81/qy-97/6f8a9314eb16994642ce66ba065d0960.png",
+    "weapon": "MG",
+    "burst": "III",
+    "burstCooldownSec": 40,
+    "class": "Attacker",
+    "element": "Wind",
+    "manufacturer": "Elysion",
+    "normalAttackMultiplier": 5.57,
+    "coreAttackMultiplier": 200,
+    "ammo": 300,
+    "reloadFrames": 171,
+    "chargeFrames": 0,
+    "chargeMultiplier": 0,
+    "hitsPerShot": 1,
+    "rl3": null,
+    "releaseDate": null,
+    "burstGaugePerShot": 0.05,
+    "treasure": false,
+    "skills": {
+      "skill1": "■ Activates at the start of battle. Affects self.\nBlurry Vision: Fixes critical rate at 15%. This effect is continuous and cannot be removed.\n■ Activates when the stage target appears. Affects self.\nCancels Blurry Vision.\nClear Vision: Fixes critical rate at 30%. This effect is continuous and cannot be removed.\n■ Activates when Full Burst ends and when the skill user is revived if the stage target is on the battlefield. Affects self.\nCancels Blurry Vision.\nCancels Clearer Vision.\nClear Vision: Fixes critical rate at 30%. This effect is continuous and cannot be removed.\n■ Activates after landing 100 normal attacks while in the Blurry Vision state. Affects 1 random enemy unit.\nDeals 200% of final ATK as damage.\n■ Activates after landing 100 normal attacks while not in the Blurry Vision state. Affects the enemy unit nearest to the crosshair.\nDeals 200% of final ATK as damage.",
+      "skill2": "■ Activates at the start of battle. Affects self.\nATK ▲ 42% continuously.\n■ Activates when Clear Vision takes effect. Affects self.\nElemental Advantage Attack Damage ▲ 66% continuously.",
+      "burst": "■ Affects self.\nAttack Damage ▲ 70% for 10 sec.\n■ Activates when this unit is in the Clear Vision state. Affects self.\nCancels Clear Vision.\nClearer Vision: Fixes critical rate at 100%. This effect is continuous and cannot be removed.\n■ Affects all enemies.\nDeals 500% of final ATK as Burst Skill damage.\n■ Activates when this unit is in the Clearer Vision state. Affects the enemy unit nearest to the crosshair.\nDeals 200% of final ATK as damage. Attacks repeatedly 10 times."
+    },
+    "role": {
+      "weapon": {
+        "shot_id": 1003401,
+        "shot_detail": {
+          "id": 1003401,
+          "damage": 557,
+          "max_ammo": 300,
+          "shake_id": 2,
+          "ShakeType": "Fire_MG",
+          "box_width": 0,
+          "fire_type": "Instant",
+          "zoom_rate": 0,
+          "box_height": 0,
+          "input_type": "DOWN",
+          "shot_count": 1,
+          "ShakeWeight": 120,
+          "attack_type": "Metal",
+          "camera_work": "camera_work_01",
+          "charge_time": 0,
+          "fire_timing": 0,
+          "penetration": 0,
+          "reload_time": 250,
+          "shot_timing": "Concurrence",
+          "spot_radius": 0,
+          "weapon_type": "MG",
+          "is_targeting": false,
+          "muzzle_count": 1,
+          "rate_of_fire": 60,
+          "name_localkey": "Machine Gun",
+          "prefer_target": "TargetPS",
+          "reload_bullet": 10000,
+          "counter_enermy": "Metal_Type",
+          "multi_aim_range": 0,
+          "spot_last_delay": 20,
+          "core_damage_rate": 20000,
+          "end_rate_of_fire": 4200,
+          "spot_first_delay": 20,
+          "center_shot_count": 0,
+          "reload_start_ammo": 299,
+          "full_charge_damage": 10000,
+          "multi_target_count": 0,
+          "spot_radius_object": 0,
+          "prefer_target_arena": "None",
+          "burst_energy_pershot": 500,
+          "description_localkey": "■ Affects target(s).\n<color=#00AEFF>Deals {damage}% of ATK as damage.\nDeals {core_damage_rate}% damage when attacking core.</color>",
+          "maintain_fire_stance": 0,
+          "spot_explosion_range": 0,
+          "use_function_id_list": [0],
+          "accuracy_change_speed": 150,
+          "hurt_function_id_list": [0],
+          "spot_projectile_speed": 0,
+          "accuracy_change_pershot": 7,
+          "prefer_target_condition": "None",
+          "rate_of_fire_reset_time": 100,
+          "full_charge_burst_energy": 0,
+          "end_accuracy_circle_scale": 10,
+          "auto_accuracy_change_speed": 150,
+          "rate_of_fire_change_pershot": 100,
+          "start_accuracy_circle_scale": 250,
+          "target_burst_energy_pershot": 1000,
+          "auto_accuracy_change_pershot": 7,
+          "prefer_target_condition_arena": "None",
+          "auto_end_accuracy_circle_scale": 10,
+          "auto_start_accuracy_circle_scale": 250
+        },
+        "bonusrange_max": 55,
+        "bonusrange_min": 35
+      },
+      "burstMeta": {
+        "burst_duration": 1000,
+        "use_burst_skill": "Step3",
+        "burst_apply_delay": 1,
+        "change_burst_step": "StepFull"
+      },
+      "skillDetails": {
+        "skill1_id": 2034101,
+        "skill2_id": 2034201,
+        "skill1_table": "StateEffect",
+        "skill2_table": "StateEffect",
+        "skill1_detail": {
+          "id": 2034101,
+          "icon": "icn_skill_damage_01",
+          "group_id": 20341,
+          "skill_level": 1,
+          "name_localkey": "I've Confirmed the Target",
+          "next_level_id": 2034102,
+          "level_up_cost_id": 30102,
+          "description_localkey": "■ Activates at the start of battle. Affects self.\n<color=#00AEFF>Blurry Vision: Fixes critical rate at {description_value_01}%. This effect is continuous and cannot be removed.</color>\n■ Activates when the <word_group=10105>stage target</word_group> appears. Affects self.\n<color=#00AEFF><word_group=10101>Cancels</word_group> Blurry Vision.\nClear Vision: Fixes critical rate at {description_value_02}%. This effect is continuous and cannot be removed.</color>\n■ Activates when Full Burst ends and when the skill user is revived if the <word_group=10105>stage target</word_group> is on the battlefield. Affects self.\n<color=#00AEFF><word_group=10101>Cancels</word_group> Blurry Vision.\n<word_group=10101>Cancels</word_group> Clearer Vision.\nClear Vision: Fixes critical rate at {description_value_02}%. This effect is continuous and cannot be removed.</color>\n■ Activates after landing {description_value_03} normal attacks while in the Blurry Vision state. Affects 1 random enemy unit.\n<color=#00AEFF>Deals {description_value_04}% of <word_group=10025>final</word_group> ATK as damage.</color>\n■ Activates after landing {description_value_05} normal attacks while not in the Blurry Vision state. Affects the enemy unit nearest to the crosshair.\n<color=#00AEFF>Deals {description_value_06}% of <word_group=10025>final</word_group> ATK as damage.</color>",
+          "description_value_list": [
+            {
+              "description_value": [
+                "15",
+                "15",
+                "15",
+                "15",
+                "15",
+                "15",
+                "15",
+                "15",
+                "15",
+                "15"
+              ]
+            },
+            {
+              "description_value": [
+                "30",
+                "30",
+                "30",
+                "30",
+                "30",
+                "30",
+                "30",
+                "30",
+                "30",
+                "30"
+              ]
+            },
+            {
+              "description_value": [
+                "100",
+                "100",
+                "100",
+                "100",
+                "100",
+                "100",
+                "100",
+                "100",
+                "100",
+                "100"
+              ]
+            },
+            {
+              "description_value": [
+                "100",
+                "111.11",
+                "122.22",
+                "133.33",
+                "144.44",
+                "155.56",
+                "166.67",
+                "177.78",
+                "188.89",
+                "200"
+              ]
+            },
+            {
+              "description_value": [
+                "100",
+                "100",
+                "100",
+                "100",
+                "100",
+                "100",
+                "100",
+                "100",
+                "100",
+                "100"
+              ]
+            },
+            {
+              "description_value": [
+                "100",
+                "111.11",
+                "122.22",
+                "133.33",
+                "144.44",
+                "155.56",
+                "166.67",
+                "177.78",
+                "188.89",
+                "200"
+              ]
+            },
+            {},
+            {},
+            {},
+            {},
+            {}
+          ],
+          "info_description_localkey": "Skill 1"
+        },
+        "skill2_detail": {
+          "id": 2034201,
+          "icon": "icn_skill_atkup_01",
+          "group_id": 20342,
+          "skill_level": 1,
+          "name_localkey": "Can I Tie It Like This?",
+          "next_level_id": 2034202,
+          "level_up_cost_id": 30202,
+          "description_localkey": "■ Activates at the start of battle. Affects self.\n<color=#00AEFF>ATK ▲ {description_value_01}% continuously.</color>\n■ Activates when Clear Vision takes effect. Affects self.\n<color=#00AEFF><word_group=10009>Elemental Advantage Attack Damage</word_group> ▲ {description_value_02}% continuously.</color>",
+          "description_value_list": [
+            {
+              "description_value": [
+                "21",
+                "23.33",
+                "25.67",
+                "28",
+                "30.33",
+                "32.67",
+                "35",
+                "37.33",
+                "39.67",
+                "42"
+              ]
+            },
+            {
+              "description_value": [
+                "33",
+                "36.67",
+                "40.33",
+                "44",
+                "47.67",
+                "51.33",
+                "55",
+                "58.67",
+                "62.33",
+                "66"
+              ]
+            },
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {}
+          ],
+          "info_description_localkey": "Skill 2"
+        },
+        "ulti_skill_id": 1034301,
+        "ulti_skill_detail": {
+          "id": 1034301,
+          "icon": "icn_skill_c034_ult",
+          "group_id": 10343,
+          "shake_id": 1,
+          "skill_type": "InstantAll",
+          "attack_type": "Wind",
+          "skill_level": 1,
+          "counter_type": "Metal_Type",
+          "duration_type": "None",
+          "name_localkey": "I Will Light the Way!",
+          "next_level_id": 1034302,
+          "prefer_target": "Random",
+          "resource_name": "c034_ulti",
+          "duration_value": 0,
+          "skill_cooltime": 4000,
+          "level_up_cost_id": 30302,
+          "skill_value_data": [
+            {
+              "skill_value": 25000,
+              "skill_value_type": "Percent"
+            },
+            {
+              "skill_value": 0,
+              "skill_value_type": "None"
+            },
+            {
+              "skill_value": 0,
+              "skill_value_type": "None"
+            },
+            {
+              "skill_value": 0,
+              "skill_value_type": "None"
+            },
+            {
+              "skill_value": 0,
+              "skill_value_type": "None"
+            }
+          ],
+          "prefer_target_arena": "None",
+          "skill_cooltime_list": [
+            4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000
+          ],
+          "description_localkey": "■ Affects self.\n<color=#00AEFF>Attack Damage ▲ {description_value_01}% for {description_value_02} sec.</color>\n■ Activates when this unit is in the Clear Vision state. Affects self.\n<color=#00AEFF><word_group=10101>Cancels</word_group> Clear Vision.\nClearer Vision: Fixes critical rate at {description_value_03}%. This effect is continuous and cannot be removed.</color>\n■ Affects all enemies.\n<color=#00AEFF>Deals {description_value_05}% of <word_group=10025>final</word_group> ATK as Burst Skill damage.</color>\n■ Activates when this unit is in the Clearer Vision state. Affects the enemy unit nearest to the crosshair.\n<color=#00AEFF>Deals {description_value_06}% of <word_group=10025>final</word_group> ATK as damage. <word_group=10060>Attacks repeatedly</word_group> {description_value_07} times.</color>",
+          "description_value_list": [
+            {
+              "description_value": [
+                "35",
+                "38.89",
+                "42.78",
+                "46.67",
+                "50.56",
+                "54.44",
+                "58.33",
+                "62.22",
+                "66.11",
+                "70"
+              ]
+            },
+            {
+              "description_value": [
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10"
+              ]
+            },
+            {
+              "description_value": [
+                "100",
+                "100",
+                "100",
+                "100",
+                "100",
+                "100",
+                "100",
+                "100",
+                "100",
+                "100"
+              ]
+            },
+            {},
+            {
+              "description_value": [
+                "250",
+                "277.78",
+                "305.56",
+                "333.33",
+                "361.11",
+                "388.89",
+                "416.67",
+                "444.44",
+                "472.22",
+                "500"
+              ]
+            },
+            {
+              "description_value": [
+                "100",
+                "111.11",
+                "122.22",
+                "133.33",
+                "144.44",
+                "155.56",
+                "166.67",
+                "177.78",
+                "188.89",
+                "200"
+              ]
+            },
+            {
+              "description_value": [
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10",
+                "10"
+              ]
+            },
+            {},
+            {},
+            {},
+            {}
+          ],
+          "prefer_target_condition": "None",
+          "info_description_localkey": "Burst Skill",
+          "after_use_function_id_list": [103430104],
+          "after_hurt_function_id_list": [0],
+          "before_use_function_id_list": [103430101, 103430102],
+          "before_hurt_function_id_list": [0],
+          "prefer_target_condition_arena": "None"
+        }
+      },
+      "statScaling": {
+        "grow_grade": 203402,
+        "grade_core_id": 1,
+        "stat_enhance_id": 5106,
+        "stat_enhance_detail": {
+          "id": 5106,
+          "core_hp": 200,
+          "grade_hp": 3000,
+          "core_attack": 200,
+          "grade_ratio": 200,
+          "core_defence": 200,
+          "grade_attack": 20,
+          "grade_defence": 100,
+          "core_bio_resist": 0,
+          "grade_bio_resist": 0,
+          "core_metal_resist": 0,
+          "core_energy_resist": 0,
+          "grade_metal_resist": 0,
+          "grade_energy_resist": 0
+        }
+      },
+      "element": {
+        "element_id": [300001],
+        "element_details": [
+          {
+            "id": 300001,
+            "element": "Wind",
+            "group_id": 5000003,
+            "element_icon": "icn_element_wind",
+            "weak_element_id": 100001,
+            "element_desc_localekey": "Injects Code: A.N.M.I. to all iron-type enemies, dealing 10% additional damage.",
+            "element_name_localekey": "Wind",
+            "element_code_name_localekey": "Code: A.N.M.I."
+          }
+        ]
+      },
+      "piece": {
+        "piece_id": 5100034,
+        "piece_detail": {
+          "id": 5100034,
+          "class": "Attacker",
+          "order": 3400,
+          "use_id": 0,
+          "use_type": "None",
+          "item_rare": "SSR",
+          "item_type": "Piece",
+          "stack_max": 9999999,
+          "use_value": 0,
+          "corporation": "ELYSION",
+          "resource_id": 34,
+          "item_sub_type": "CharacterPiece",
+          "name_localkey": "Quiry: Blind Rudolph's Spare Body",
+          "use_limit_count": false,
+          "inventory_filter": ["etc"],
+          "description_localkey": "Used for a Nikke's Limit Break.\nSpare Bodies for a fully enhanced Nikke will be converted into Body Labels."
+        }
+      },
+      "meta": {
+        "id": 203401,
+        "class": "Attacker",
+        "order": 10050,
+        "name_code": 5190,
+        "corporation": "ELYSION",
+        "resource_id": 34,
+        "name_localkey": "Quiry: Blind Rudolph",
+        "original_rare": "SSR",
+        "critical_ratio": 1500,
+        "category_type_1": "None",
+        "category_type_2": "None",
+        "category_type_3": "None",
+        "critical_damage": 15000,
+        "eff_category_type": "Walk",
+        "eff_category_value": 0
+      }
+    },
+    "generatorSupported": false,
+    "simSupported": false,
+    "baseStats": {
+      "hp": 13500,
+      "atk": 600,
+      "def": 75,
+      "core": {
+        "hp": 200,
+        "atk": 200,
+        "def": 200
+      },
+      "grade": {
+        "hp": 3000,
+        "atk": 20,
+        "def": 100,
+        "ratio": 200
+      },
+      "critRate": 15,
+      "maxLevel": 1400,
+      "critDamage": 150,
+      "resourceId": 34
+    }
+  }
+}
