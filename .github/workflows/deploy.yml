@@ -64,8 +64,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
+      # Pinned: the last green deploy (2026-10-09) ran 5.64.2; every deploy on the 5.77.x line
+      # failed with "Invalid RAILWAY_TOKEN" against the same, unrotated project token.
       - name: Install Railway CLI
-        run: npm install -g @railway/cli
+        run: npm install -g @railway/cli@5.64.2
       # Use the commit subject as the Railway deployment title. Read via
       # `git log` (NOT ${{ github.event.head_commit.message }}) so a crafted
       # commit message can't inject shell into the runner.
