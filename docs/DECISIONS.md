@@ -6800,3 +6800,24 @@ red-by-design 2026-09-01, "the evidence favours landing"; the call was made 2026
   as for rapunzel-pure-grace / guilty-mighty-bunny / sin-swift-bunny: the sim releases at full charge and never
   holds. Both blind writers proxied it onto `fullCharge`; both S2b reviewers and both judges rejected that
   reading. ⚑ with a footage recipe in her override.
+
+## Roster sync carries curated fields forward when bakery-bot loses a row's Synergy link (2026-12-04)
+
+- **What broke.** From the 2026-10-29 sync on, bakery-bot's DB rows for 200 of the 209 roster units
+  carry no `attributes` blob and no `synergy_id` (its Synergy name-dictionary scrape stopped matching
+  Synergy's renamed translations bundle, so its sync re-keyed the Synergy rows by Japanese name).
+  `src/data/sync.ts` then silently fell back to roledata/defaults: 14 chunked-reload shotgun/rocket
+  units shipped the un-multiplied reload (maiden 142 → 61 frames — caught by the
+  `check-reload-chunks.ts` gate, so `verify.sh` was red on `main`), mori / ram /
+  guillotine-winter-slayer lost their curated class / element / manufacturer, bready / mari had
+  their burst cooldowns swapped, rl3 / releaseDate / approved nicknames were nulled roster-wide,
+  and red-hood dropped out of the roster (roledata `AllStep` had no burst mapping).
+- **Fix.** A row that had the curated blob / Synergy link on the previous sync and has lost it keeps
+  its previous `weapon`, `burst`, `class`, `element`, `manufacturer`, `rl3`, `burstCooldownSec`,
+  `reloadFrames`, `releaseDate` and approved nicknames; a brand-new unit takes the fallbacks as
+  before, and every carried slug is printed. `AllStep` maps to `Λ`. The repair sync was seeded from
+  the last good `characters.json` (`dcec2191`, synced 2026-10-09): every unit present then matches it
+  on every top-level field outside the role / skills / baseStats blobs, except rei-ayanami-tentative-name's nickname (a real
+  upstream alias change on a still-linked row). The regression snapshot did not move.
+- **Not a model change** — these are the pre-break datamine/curated values the existing gates pin;
+  the upstream fix is an owner action in docs/handoffs/QUEUE.md.

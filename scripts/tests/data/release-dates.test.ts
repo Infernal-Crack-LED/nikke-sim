@@ -91,10 +91,13 @@ describe('release dates are well-formed', () => {
   // 2026-10-02: anne-miracle-fairy left the list the Synergy way (2022-12-15 arrived through the
   // DB attributes), emptying it; guilty-mighty-bunny and sin-swift-bunny entered the roster
   // already dated the same way.
+  //
+  // 2026-12-04: quiry-blind-rudolph entered the roster from the blablalink seed with no Synergy row
+  // and no date source, so she joins the list until her row lands upstream.
   it('only the Synergy-rowless units have no release date', () => {
     const undated = Object.entries(characters)
       .filter(([, c]) => c.releaseDate == null)
       .map(([slug]) => slug);
-    expect([...undated].sort()).toEqual([]);
+    expect([...undated].sort()).toEqual(['quiry-blind-rudolph']);
   });
 });
