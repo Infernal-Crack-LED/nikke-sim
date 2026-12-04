@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-04T14:24:32.778Z",
+  "syncedAt": "2026-12-04T14:36:24.935Z",
   "characters": {
     "2b": {
       "slug": "2b",
@@ -88789,7 +88789,7 @@
         }
       },
       "generatorSupported": false,
-      "simSupported": false,
+      "simSupported": true,
       "baseStats": {
         "hp": 15000,
         "atk": 500,
