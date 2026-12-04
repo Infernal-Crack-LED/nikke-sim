@@ -673,6 +673,31 @@ export const SUSTAIN_TABLE: Record<string, SustainLine[]> = {
       zero: 'Shield HP restore — no shield pool is modeled',
     },
   ],
+  'rapunzel-sanctuary': [
+    {
+      slot: 'skill1',
+      kind: 'heal',
+      trigger: 'fullChargeShot',
+      maxHpPct: 3.9,
+      targets: 5,
+    },
+    {
+      slot: 'skill2',
+      kind: 'shield',
+      trigger: 'fullChargeShot',
+      maxHpPct: 0,
+      targets: 1,
+      zero: 'requires Full Charge held for 1+ sec — the sim releases at full charge and never holds',
+    },
+    {
+      slot: 'burst',
+      kind: 'heal',
+      trigger: 'burstCast',
+      maxHpPct: 0,
+      targets: 5,
+      zero: 'Nanoparticle Injection revives 3+ incapacitated allies — nobody is ever incapacitated at scope lock',
+    },
+  ],
   'rei-ayanami': [
     {
       slot: 'burst',
