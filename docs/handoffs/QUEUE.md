@@ -26,6 +26,23 @@ fewest videos. Master plan: `docs/handoffs/2026-07-16-full-sweep-plan.md`. Dashb
 `npx tsx scripts/board-read.ts`. **Submission intake: 0 pending** (Nikke Sim Data Submission Google
 Form → `/submission-intake` → `/probe-processing` → hand-tune; this line is the tracked count).
 
+### UPSTREAM: bakery-bot Synergy link broken since 2026-10-29 (OWNER ACTION)
+
+- bakery-bot's `fetchSynergyDictionary` (`apps/bot/src/lib/nikke/synergy.ts`) can no longer find
+  Synergy's translations bundle — it is now `translations.lite.*.js` / `translations.runtime.*.js`
+  and the regex `translations\.[\w-]+\.js` misses it — so the dictionary comes back `{}`, every
+  Synergy row is upserted under its Japanese name (224 junk rows like `メイデン`), and the English
+  rows lose `synergy_id` + `attributes` + aliases (200 of 209). Fix the regex (and fall back to
+  the persisted `nikke_name_dictionary` table on a failed scrape), let the bot's sync repair the
+  rows, then delete the Japanese-keyed rows.
+- Until then `src/data/sync.ts` carries the lost curated fields forward from the previous
+  `characters.json` and prints every carried slug (DECISIONS 2026-12-04). Once the rows are linked
+  again, the carried list should go empty on the next sync, and the five Synergy-backed entries in
+  `MANUAL_RELEASE_DATES` can be removed.
+- The 2026-12-04 new-unit watch run died on `OAuth session expired` — re-login the autopilot's
+  Claude CLI; `bready-santa-stollen` and `quiry-blind-rudolph` are synced (simSupported false) but
+  their kit-autonomy gauntlets never ran.
+
 ### KIT CODE AUDIT 2026-09-01 — open items (OWNER DECISIONS NEEDED)
 
 Full findings + measured board impacts: `docs/kit-code-audit-2026-09-01.md`. Three board-inert

@@ -1028,6 +1028,12 @@
     "fullChargeBonus": 250,
     "source": "datamined"
   },
+  "red-hood": {
+    "basePerTrigger": 280,
+    "targetPerTrigger": 560,
+    "fullChargeBonus": 250,
+    "source": "datamined"
+  },
   "rei": {
     "basePerTrigger": 10,
     "targetPerTrigger": 20,

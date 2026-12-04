@@ -762,6 +762,16 @@
       "sustained-buffer",
       "sustained-damage"
     ],
+    "red-hood": [
+      "buffer",
+      "attack-buffer",
+      "def-buffer",
+      "charge-buffer",
+      "charge-damage-buffer",
+      "incoming-healing-buffer",
+      "taunt",
+      "pierce"
+    ],
     "rei": ["burst-gauge-buffer", "taunt"],
     "rei-ayanami": ["buffer", "attack-buffer", "ele-buffer", "shield"],
     "rei-ayanami-tentative-name": ["buffer", "attack-buffer"],

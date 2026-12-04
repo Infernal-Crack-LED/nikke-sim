@@ -245,6 +245,24 @@ export const SUSTAIN_TABLE: Record<string, SustainLine[]> = {
       targets: 5,
     },
   ],
+  'bready-santa-stollen': [
+    {
+      slot: 'skill1',
+      kind: 'lifesteal',
+      trigger: 'battleStart',
+      maxHpPct: 0,
+      targets: 1,
+      zero: 'Gift (Healing Present) is created per ally below 50% HP — never happens at scope lock',
+    },
+    {
+      slot: 'skill1',
+      kind: 'heal',
+      trigger: 'fullBurstEnter',
+      maxHpPct: 0,
+      targets: 5,
+      zero: 'Green Flavor scales with the Gift (Healing Present) count — always 0 at scope lock',
+    },
+  ],
   centi: [
     {
       slot: 'skill1',
@@ -671,6 +689,31 @@ export const SUSTAIN_TABLE: Record<string, SustainLine[]> = {
       maxHpPct: 0,
       targets: 1,
       zero: 'Shield HP restore — no shield pool is modeled',
+    },
+  ],
+  'rapunzel-sanctuary': [
+    {
+      slot: 'skill1',
+      kind: 'heal',
+      trigger: 'fullChargeShot',
+      maxHpPct: 3.9,
+      targets: 5,
+    },
+    {
+      slot: 'skill2',
+      kind: 'shield',
+      trigger: 'fullChargeShot',
+      maxHpPct: 0,
+      targets: 1,
+      zero: 'requires Full Charge held for 1+ sec — the sim releases at full charge and never holds',
+    },
+    {
+      slot: 'burst',
+      kind: 'heal',
+      trigger: 'burstCast',
+      maxHpPct: 0,
+      targets: 5,
+      zero: 'Nanoparticle Injection revives 3+ incapacitated allies — nobody is ever incapacitated at scope lock',
     },
   ],
   'rei-ayanami': [
