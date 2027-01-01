@@ -1,0 +1,41 @@
+S2d INDEPENDENT VERIFICATION MATRIX — dorothy-goddess — kit-autonomy gauntlet 2027-01-01
+Arm 1 (pre-S3, NO override on disk — commit 6c5719c3): RED as required:
+    Error: dorothy-goddess: no override on disk — fixture is stale
+          Tests  no tests
+Arm 2 (shipped override): npx vitest run scripts/tests/units/dorothy-goddess.test.ts --reporter=verbose — every DISCRIMINATING case runs the named nearest-wrong encoding via withPatchedOverride in the same file and asserts it diverges, so GREEN-vs-shipped and RED-vs-counterfactual are both inside the listed assertions.
+
+✓ scripts/tests/units/dorothy-goddess.test.ts > dorothy-goddess — kit spec > fixture sanity: she casts at stage 2 every rotation and every rotation reaches Full Burst 1ms
+✓ scripts/tests/units/dorothy-goddess.test.ts > dorothy-goddess — kit spec > benched fixture sanity: crown wins every stage-2 cast, she never casts 1ms
+✓ scripts/tests/units/dorothy-goddess.test.ts > dorothy-goddess — kit spec > L1 — S1 Hit Rate ▲ 22.37% continuously, self > applies once at t=0 to self, value 22.37, no expiry 0ms
+✓ scripts/tests/units/dorothy-goddess.test.ts > dorothy-goddess — kit spec > L1 — S1 Hit Rate ▲ 22.37% continuously, self > DISCRIMINATING vs a silent drop: the dropped model has no Hit Rate event and a lower total (core-hit lift) 1ms
+✓ scripts/tests/units/dorothy-goddess.test.ts > dorothy-goddess — kit spec > L2 — S1 ATK ▲ 30% continuously, self > applies once at t=0 to self with NO expiry 0ms
+✓ scripts/tests/units/dorothy-goddess.test.ts > dorothy-goddess — kit spec > L2 — S1 ATK ▲ 30% continuously, self > IS LOAD-BEARING: removing it lowers her total 0ms
+✓ scripts/tests/units/dorothy-goddess.test.ts > dorothy-goddess — kit spec > L2 — S1 ATK ▲ 30% continuously, self > DISCRIMINATING: a timed ("for 10 sec") reading carries an expiry and deals less 1ms
+✓ scripts/tests/units/dorothy-goddess.test.ts > dorothy-goddess — kit spec > L3 — S1 Max HP ▲ 30% continuously, self (kept as its stat; no v1 damage consumer) > exists as a self Max HP grant (targetMaxHpPct 30 → maxHpFlat): once at t=0, self, no expiry 0ms
+✓ scripts/tests/units/dorothy-goddess.test.ts > dorothy-goddess — kit spec > L3 — S1 Max HP ▲ 30% continuously, self (kept as its stat; no v1 damage consumer) > DISCRIMINATING vs a silent drop, and inert by mechanism (no atkOfMaxHpPct reader in her kit) 1ms
+✓ scripts/tests/units/dorothy-goddess.test.ts > dorothy-goddess — kit spec > L4 — S1 Elemental Advantage vs Wind Code enemies (continuous) > vs a Wind boss every one of her instances takes the elemental major; without the line none does 1ms
+✓ scripts/tests/units/dorothy-goddess.test.ts > dorothy-goddess — kit spec > L4 — S1 Elemental Advantage vs Wind Code enemies (continuous) > is scoped to HER damage: teammates are unaffected 0ms
+✓ scripts/tests/units/dorothy-goddess.test.ts > dorothy-goddess — kit spec > L4 — S1 Elemental Advantage vs Wind Code enemies (continuous) > is Wind-only: vs a neutral (Iron) boss the line is inert 1ms
+✓ scripts/tests/units/dorothy-goddess.test.ts > dorothy-goddess — kit spec > L5 — S1 while in Expansive Armament Activated: all allies ATK ▲ 80% of her ATK > fires on every one of her casts, on the cast frame, to all four allies (self included) 0ms
+✓ scripts/tests/units/dorothy-goddess.test.ts > dorothy-goddess — kit spec > L5 — S1 while in Expansive Armament Activated: all allies ATK ▲ 80% of her ATK > is a FLAT add of 80% of HER ATK, uniform across targets 0ms
+✓ scripts/tests/units/dorothy-goddess.test.ts > dorothy-goddess — kit spec > L5 — S1 while in Expansive Armament Activated: all allies ATK ▲ 80% of her ATK > lasts exactly the 10-second state (600f) — not permanent, not to Full-Burst end (652f) 1ms
+✓ scripts/tests/units/dorothy-goddess.test.ts > dorothy-goddess — kit spec > L5 — S1 while in Expansive Armament Activated: all allies ATK ▲ 80% of her ATK > IS LOAD-BEARING for the team: allies deal more than with a self-only grant 0ms
+✓ scripts/tests/units/dorothy-goddess.test.ts > dorothy-goddess — kit spec > L5 — S1 while in Expansive Armament Activated: all allies ATK ▲ 80% of her ATK > keys to HER OWN cast (her state): benched she never casts, so it never fires 0ms
+✓ scripts/tests/units/dorothy-goddess.test.ts > dorothy-goddess — kit spec > L5 — S1 while in Expansive Armament Activated: all allies ATK ▲ 80% of her ATK > DISCRIMINATING: a fullBurstEnter reading fires on every Full Burst even when she is benched 1ms
+✓ scripts/tests/units/dorothy-goddess.test.ts > dorothy-goddess — kit spec > L5 — S1 while in Expansive Armament Activated: all allies ATK ▲ 80% of her ATK > DISCRIMINATING: self-only / allies-except-self readings change the target set 4ms
+✓ scripts/tests/units/dorothy-goddess.test.ts > dorothy-goddess — kit spec > L5 — S1 while in Expansive Armament Activated: all allies ATK ▲ 80% of her ATK > DISCRIMINATING: each ally's OWN ATK % is a different stat and moves helm 1ms
+✓ scripts/tests/units/dorothy-goddess.test.ts > dorothy-goddess — kit spec > L6 — S2 every 10 sec: all allies heal-over-time, every second for 5 sec > emits 5 recovery events (t0 … t0+4s) every 10s, first at t=10s 1ms
+✓ scripts/tests/units/dorothy-goddess.test.ts > dorothy-goddess — kit spec > L6 — S2 every 10 sec: all allies heal-over-time, every second for 5 sec > DISCRIMINATING: a single instant heal (ticks 1) misses the t0+1s … t0+4s events 1ms
+✓ scripts/tests/units/dorothy-goddess.test.ts > dorothy-goddess — kit spec > L6 — S2 every 10 sec: all allies heal-over-time, every second for 5 sec > DISCRIMINATING vs a silent drop: no heal → none of her recovery frames 1ms
+✓ scripts/tests/units/dorothy-goddess.test.ts > dorothy-goddess — kit spec > L7 — burst Effect 1: self Attack Damage ▲ 40% for 10 sec > once per cast, on the cast frame, self only, 600f 0ms
+✓ scripts/tests/units/dorothy-goddess.test.ts > dorothy-goddess — kit spec > L7 — burst Effect 1: self Attack Damage ▲ 40% for 10 sec > DISCRIMINATING: an all-allies reading hands helm a second Attack Damage source 1ms
+✓ scripts/tests/units/dorothy-goddess.test.ts > dorothy-goddess — kit spec > L8 — burst Effect 2: every 1 sec for the 10s state, 243% × 5 hits to one enemy > 10 ticks per cast at cast+60f … cast+600f, each 1215% (= 5 × 243%) of final ATK, burst bucket 0ms
+✓ scripts/tests/units/dorothy-goddess.test.ts > dorothy-goddess — kit spec > L8 — burst Effect 2: every 1 sec for the 10s state, 243% × 5 hits to one enemy > ticks take the +50% major by LANDING time: every tick after her rotation opens Full Burst is boosted 1ms
+✓ scripts/tests/units/dorothy-goddess.test.ts > dorothy-goddess — kit spec > L8 — burst Effect 2: every 1 sec for the 10s state, 243% × 5 hits to one enemy > skill-damage shape: crit-eligible, never core, never range, unflavored 0ms
+✓ scripts/tests/units/dorothy-goddess.test.ts > dorothy-goddess — kit spec > L8 — burst Effect 2: every 1 sec for the 10s state, 243% × 5 hits to one enemy > DISCRIMINATING: one lump at the cast frame lands pre-FB and misses the +50% major 1ms
+✓ scripts/tests/units/dorothy-goddess.test.ts > dorothy-goddess — kit spec > L8 — burst Effect 2: every 1 sec for the 10s state, 243% × 5 hits to one enemy > DISCRIMINATING: dropping "attacks 5 times" (243% per tick) deals a fifth 1ms
+✓ scripts/tests/units/dorothy-goddess.test.ts > dorothy-goddess — kit spec > L8 — burst Effect 2: every 1 sec for the 10s state, 243% × 5 hits to one enemy > is NOT sustained damage: unflavored, 1s interval, 10s window on the shipped JSON 0ms
+✓ scripts/tests/units/dorothy-goddess.test.ts > dorothy-goddess — kit spec > L9 — burst: all allies Attack Damage ▲ 50% for 15 sec > once per cast, on the cast frame, to all four allies, 900f 0ms
+✓ scripts/tests/units/dorothy-goddess.test.ts > dorothy-goddess — kit spec > L9 — burst: all allies Attack Damage ▲ 50% for 15 sec > DISCRIMINATING: a self-only reading starves the team; a 10s reading ends early 0ms
+✓ scripts/tests/units/dorothy-goddess.test.ts > dorothy-goddess — kit spec > burst trigger identity — every burst line keys to HER cast, not to Full Burst entry > benched, the shipped burst never fires; a fullBurstEnter reading fires on every FB 2ms
+Tests  34 passed (34)

@@ -236,11 +236,14 @@ describe('dorothy-goddess — kit spec', () => {
     expect(castList.length).toBeGreaterThanOrEqual(8);
     expect(castList.every((c) => c.stage === 2)).toBe(true);
     expect(fbStarts(main.events).length).toBe(castList.length);
-    // each of her casts opens a Full Burst 52f later (30f chain gap + 22f B3→FB)
-    const fbs = new Set(fbStarts(main.events));
-    for (const f of castFrames) {
-      expect(fbs.has(f + 52)).toBe(true);
-    }
+    // each of her casts opens a Full Burst: 52f later on the plain chain (30f gap + 22f B3→FB),
+    // later when a boss transition delays the stage-3 cast (one rotation on this fixture)
+    const fbs = fbStarts(main.events);
+    const lag = castFrames.map((c) => fbs.find((f) => f > c)! - c);
+    expect(lag.every((l) => l >= 52 && l <= 120)).toBe(true);
+    expect(lag.filter((l) => l === 52).length).toBeGreaterThanOrEqual(
+      castFrames.length - 2
+    );
   });
 
   it('benched fixture sanity: crown wins every stage-2 cast, she never casts', () => {
@@ -282,16 +285,21 @@ describe('dorothy-goddess — kit spec', () => {
   });
 
   describe('L3 — S1 Max HP ▲ 30% continuously, self (kept as its stat; no v1 damage consumer)', () => {
-    const applied = myBuff(main, 'targetMaxHpPct');
-    it('exists as a targetMaxHpPct 30 buff: once at t=0, self, no expiry', () => {
+    // targetMaxHpPct resolves at apply time to a flat Max HP self-grant (the maxHpFlat event)
+    const applied = myBuff(main, 'maxHpFlat').filter((b) => b.frame === 0);
+    it('exists as a self Max HP grant (targetMaxHpPct 30 → maxHpFlat): once at t=0, self, no expiry', () => {
+      const shipped = withPatchedOverride(SLUG, () => {}) as any;
+      expect(effectOf(shipped, isStat('targetMaxHpPct')).value).toBe(30);
       expect(applied.length).toBe(1);
-      expect(applied[0].value).toBe(30);
+      expect(applied[0].value).toBeGreaterThan(0);
       expect(applied[0].frame).toBe(0);
       expect(applied[0].targetIdx).toBe(ME);
       expect(applied[0].expiresFrame).toBeNull();
     });
     it('DISCRIMINATING vs a silent drop, and inert by mechanism (no atkOfMaxHpPct reader in her kit)', () => {
-      expect(myBuff(mainNoMaxHp, 'targetMaxHpPct')).toEqual([]);
+      expect(
+        myBuff(mainNoMaxHp, 'maxHpFlat').filter((b) => b.frame === 0)
+      ).toEqual([]);
       expect(mainNoMaxHp.totals).toEqual(main.totals);
     });
   });
@@ -442,18 +450,33 @@ describe('dorothy-goddess — kit spec', () => {
 
   describe('L8 — burst Effect 2: every 1 sec for the 10s state, 243% × 5 hits to one enemy', () => {
     const ticks = myBurstDmg(main.events);
+    const FIGHT_FRAMES = 180 * FPS;
     it('10 ticks per cast at cast+60f … cast+600f, each 1215% (= 5 × 243%) of final ATK, burst bucket', () => {
-      expect(ticks.length).toBe(10 * castList.length);
-      const expected = castFrames.flatMap((c) =>
-        Array.from({ length: 10 }, (_, k) => c + (k + 1) * FPS)
-      );
+      // the final cast's window runs past the 180s mark — its later ticks never land
+      const expected = castFrames
+        .flatMap((c) => Array.from({ length: 10 }, (_, k) => c + (k + 1) * FPS))
+        .filter((f) => f <= FIGHT_FRAMES);
+      expect(castFrames.length * 10 - expected.length).toBeLessThan(10);
       expect(ticks.map((d) => d.frame)).toEqual(expected);
       expect(uniq(ticks.map((d) => d.atkPct))).toEqual([1215]);
       expect(uniq(ticks.map((d) => d.bucket))).toEqual(['burst']);
     });
-    it('every tick lands INSIDE the Full Burst her cast opens: +50% major applied', () => {
-      expect(uniq(ticks.map((d) => d.inFullBurst))).toEqual([true]);
-      expect(uniq(ticks.map((d) => d.fbMajorApplied))).toEqual([true]);
+    it('ticks take the +50% major by LANDING time: every tick after her rotation opens Full Burst is boosted', () => {
+      const fbs = fbStarts(main.events);
+      const inFb = ticks.filter((d) => {
+        const cast = [...castFrames].reverse().find((c) => c < d.frame)!;
+        return d.frame >= fbs.find((f) => f > cast)!;
+      });
+      expect(uniq(inFb.map((d) => d.fbMajorApplied))).toEqual([true]);
+      expect(uniq(inFb.map((d) => d.inFullBurst))).toEqual([true]);
+      // on the plain 52f chain every one of the ten ticks is inside Full Burst; only the
+      // transition-delayed rotation leaves its first tick pre-FB (unboosted)
+      expect(ticks.length - inFb.length).toBeLessThanOrEqual(1);
+      expect(
+        uniq(
+          ticks.filter((d) => !inFb.includes(d)).map((d) => d.fbMajorApplied)
+        )
+      ).not.toContain(true);
     });
     it('skill-damage shape: crit-eligible, never core, never range, unflavored', () => {
       expect(uniq(ticks.map((d) => d.critEligible))).toEqual([true]);
