@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04",
+  "updated": "2027-01-01",
   "source": "bakery-bot DB nikke_characters.prydwen_tiers.bossing",
   "tiers": {
     "2b": "B",
@@ -52,6 +52,7 @@
     "diesel-winter-sweets": "SS",
     "dolla": "B",
     "dorothy": "B",
+    "dorothy-goddess": "?",
     "dorothy-serendipity": "SS",
     "drake": "S",
     "drake-great-villain": "?",
@@ -381,6 +382,7 @@
     "レム": "?",
     "レーベル": "?",
     "ロザンナ": "?",
+    "冬キリ": "?",
     "冬ソリン": "?",
     "冬チン": "?",
     "冬ディーゼル": "?",
@@ -388,6 +390,7 @@
     "冬ブレッディ": "?",
     "千束": "?",
     "女王マリアン": "?",
+    "女神ドロシー": "?",
     "姫野": "?",
     "嫁d": "?",
     "学校アルカナ": "?",

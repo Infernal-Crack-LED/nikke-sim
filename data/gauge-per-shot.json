@@ -336,6 +336,12 @@
     "fullChargeBonus": 0,
     "source": "datamined"
   },
+  "dorothy-goddess": {
+    "basePerTrigger": 10,
+    "targetPerTrigger": 20,
+    "fullChargeBonus": 0,
+    "source": "datamined"
+  },
   "dorothy-serendipity": {
     "basePerTrigger": 200,
     "targetPerTrigger": 400,
