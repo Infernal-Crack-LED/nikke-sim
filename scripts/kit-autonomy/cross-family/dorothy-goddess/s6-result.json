@@ -1,0 +1,335 @@
+{
+  "slug": "dorothy-goddess",
+  "leakDetected": null,
+  "override": {
+    "slug": "dorothy-goddess",
+    "skill1": [
+      {
+        "slot": "skill1",
+        "trigger": {
+          "kind": "battleStart"
+        },
+        "target": {
+          "kind": "self"
+        },
+        "effects": [
+          {
+            "kind": "buff",
+            "stat": "hitRatePct",
+            "value": 22.37
+          },
+          {
+            "kind": "buff",
+            "stat": "atkPct",
+            "value": 30
+          },
+          {
+            "kind": "buff",
+            "stat": "targetMaxHpPct",
+            "value": 30
+          },
+          {
+            "kind": "advantageVs",
+            "element": "Wind"
+          }
+        ]
+      },
+      {
+        "slot": "skill1",
+        "trigger": {
+          "kind": "burstCast"
+        },
+        "target": {
+          "kind": "allies"
+        },
+        "effects": [
+          {
+            "kind": "buff",
+            "stat": "casterAtkPct",
+            "value": 80,
+            "durationSec": 10
+          }
+        ]
+      }
+    ],
+    "skill2": [
+      {
+        "slot": "skill2",
+        "trigger": {
+          "kind": "interval",
+          "sec": 10
+        },
+        "target": {
+          "kind": "allies"
+        },
+        "effects": [
+          {
+            "kind": "heal",
+            "ticks": 5,
+            "intervalSec": 1
+          },
+          {
+            "kind": "shield",
+            "maxHpPct": 25
+          }
+        ]
+      }
+    ],
+    "burst": [
+      {
+        "slot": "burst",
+        "trigger": {
+          "kind": "burstCast"
+        },
+        "target": {
+          "kind": "self"
+        },
+        "effects": [
+          {
+            "kind": "selfStatus",
+            "name": "Expansive Armament Activated",
+            "durationSec": 10
+          },
+          {
+            "kind": "buff",
+            "stat": "attackDamagePct",
+            "value": 40,
+            "durationSec": 10
+          }
+        ]
+      },
+      {
+        "slot": "burst",
+        "trigger": {
+          "kind": "burstCast"
+        },
+        "target": {
+          "kind": "enemy"
+        },
+        "effects": [
+          {
+            "kind": "dot",
+            "atkPct": 243,
+            "durationSec": 5,
+            "intervalSec": 1,
+            "crit": true
+          }
+        ]
+      },
+      {
+        "slot": "burst",
+        "trigger": {
+          "kind": "burstCast"
+        },
+        "target": {
+          "kind": "allies"
+        },
+        "effects": [
+          {
+            "kind": "buff",
+            "stat": "attackDamagePct",
+            "value": 50,
+            "durationSec": 15
+          }
+        ]
+      }
+    ],
+    "unmodeled": {
+      "skill1": [],
+      "skill2": [
+        "Activates every 20 sec. Affects all allies whose cover has been destroyed.",
+        "Rebuilds cover with 100% HP."
+      ],
+      "burst": [
+        "Function: <flavor restatement of Effect 1 + Effect 2; no independent mechanic> (trimmed per content gate)"
+      ]
+    },
+    "caveats": [
+      "HYPOTHESIS override: every magnitude is the literal kit number, but every TRIGGER WINDOW below is inferred, not stated.",
+      "Burst Effect 2 repeat count is the load-bearing ambiguity: 'Activates every 1 sec … Attacks 5 times' is modeled CONSERVATIVELY as 5 total 1-sec procs (dot durationSec 5, intervalSec 1). The merge reading — 5 hits PER second-activation across the 10 s mode = 50 instances — is 10x this total. ⚑ flags[2].",
+      "Skill1's 'only while in the Expansive Armament Activated state' ally ATK line is keyed to her OWN burstCast + durationSec 10, NOT requiresSelfStatus: the only opener of that state is her own burst block, and a passive-trigger block carrying requiresSelfStatus would be evaluated at setup (status closed) and die for the fight, while a burstCast-triggered block gated on a status opened by a different slot on the SAME frame has undefined ordering. Trigger identity is still kit-faithful per the HARD RULE (self mode in the unit's own burst block => burst-cast): it fires only on rotations she bursts.",
+      "The 10 s mode length is borrowed from burst Effect 1's stated 'for 10 sec'. The kit never states how long Expansive Armament Activated itself lasts; if it outlives the 40% Attack Damage line, both the selfStatus duration and the skill1 80%-of-caster-ATK window are UNDER-credited.",
+      "Burst dot ticks land INSIDE the Full Burst window, so noFb is deliberately NOT set (FB-by-timing default ON). The prior-9 'burst-cast damage is FB-exempt' rule applies to instant on-cast hits, which this is not — the first tick is 1 s post-cast.",
+      "'This effect cannot be removed' (skill1 element conversion, burst Effect 1) is inert at scope: nothing in-sim cleanses buffs.",
+      "Skill1's self Max HP +30% is offensively inert today (she carries no atkOfMaxHpPct conversion) but is kept per the HP-scaler prior as a future consumer feed.",
+      "Skill2's stored-excess-healing pool is encoded as a shield event so heal/shield-synergy partners (on-shielded triggers) see it; the 4-stack cap (=> up to 100% of her max HP stored) has no schema expression and no consumer at scope. Whether the real stored-heal barrier counts as a Shield for 'if a Shield is set' gates is UNKNOWN. ⚑ flags[6].",
+      "Weapon-swap shot economy: N/A — no weaponSwap line anywhere in this kit, so the usual swap ⚑ does not apply.",
+      "noRange not set anywhere (engine-automatic, per methodology)."
+    ],
+    "note": "PARSER BASELINE (HYPOTHESIS — NOT a validated model). Every ⚑ below is an UNMEASURED estimate; hand-tune + record against a real fight before trusting any number. Blind second read of the kit prose only (no test/override/probe data consulted). Load-bearing guesses, in order of damage impact: (1) burst Effect 2 read as 5 total 1-sec procs of 243% rather than 5 hits per proc across the 10 s mode — a 10x swing on her entire burst damage; (2) the 10 s Expansive Armament window inferred from Effect 1, which sets BOTH the selfStatus length and the skill1 ally 'ATK +80% of skill user's ATK' uptime — her single largest team contribution; (3) that ally 80% line keyed to her own burstCast (fires only on rotations she bursts) instead of any team Full Burst. Skill2 is modeled for its TANDEM value only (recovery + shield events for on-heal / on-shield partners); no HP pool, no cover, so its defensive payload is intentionally unvalued rather than skipped.",
+    "hasPierce": false
+  },
+  "audit": [
+    {
+      "slot": "skill1",
+      "kitLine": "■ Activates at the start of battle.",
+      "status": "IMPLEMENTED",
+      "effectOrReason": "Block 1 trigger {kind:'battleStart'}, target self (durationSec omitted => permanent; battleStart over passive so a future duration is expressible)."
+    },
+    {
+      "slot": "skill1",
+      "kitLine": "Hit Rate ▲ 22.37% continuously.",
+      "status": "IMPLEMENTED",
+      "effectOrReason": "buff hitRatePct 22.37 (Hit-Rate => core lift, per HARD RULE: never skipped). Magnitude-to-core mapping is engine-side and measured-only ⛑ flags[5]."
+    },
+    {
+      "slot": "skill1",
+      "kitLine": "ATK ▲ 30% continuously.",
+      "status": "IMPLEMENTED",
+      "effectOrReason": "buff atkPct 30, self, permanent (scales her own ATK => feeds the casterAtkPct grant she hands allies)."
+    },
+    {
+      "slot": "skill1",
+      "kitLine": "Max HP ▲ 30% continuously.",
+      "status": "IMPLEMENTED",
+      "effectOrReason": "buff targetMaxHpPct 30 (plain 'Max HP ▲ X%' => target's own Max HP, not casterMaxHpPct). Self-targeted, so it legally feeds an atkOfMaxHpPct conversion under the e3 scope rule; she has none, kept per prior 7."
+    },
+    {
+      "slot": "skill1",
+      "kitLine": "Converts damage to Elem. Adv. vs Wind",
+      "status": "IMPLEMENTED",
+      "effectOrReason": "advantageVs {element:'Wind'} — a clean x1.10 when the boss is Wind; kit carries NO elemental-advantage damage buff (no 'Superior Elemental Code' style line), so nothing beyond the 1.10 is modeled. Inert vs the neutral scope-lock boss."
+    },
+    {
+      "slot": "skill1",
+      "kitLine": "■ only while in Expansive Armament",
+      "status": "IMPLEMENTED",
+      "effectOrReason": "Block 2 gate. Expressed as trigger {kind:'burstCast'} + durationSec 10 rather than requiresSelfStatus — see caveat 3 for why (setup-time evaluation / same-frame cross-slot ordering)."
+    },
+    {
+      "slot": "skill1",
+      "kitLine": "ATK ▲ 80% of skill user's ATK cont.",
+      "status": "IMPLEMENTED",
+      "effectOrReason": "buff casterAtkPct 80, target allies (includes self), durationSec 10. 'of the skill user's ATK' => casterAtkPct (flat add resolved from her staticAtk at apply time), NOT atkPct. 'continuously' is scoped by the state, not the fight. ⛑ flags[4] on the window."
+    },
+    {
+      "slot": "skill2",
+      "kitLine": "■ Activates every 10 sec. All allies.",
+      "status": "IMPLEMENTED",
+      "effectOrReason": "trigger {kind:'interval', sec:10}, target allies. No activation clause beyond the timer => interval. First-fire phase t=10 is the engine convention ⛑ flags[8]."
+    },
+    {
+      "slot": "skill2",
+      "kitLine": "Stores excess healing, up to 25% maxHP",
+      "status": "IMPLEMENTED",
+      "effectOrReason": "shield {maxHpPct:25} — modeled for the tandem channel (emits shielded events => fires partners' 'shielded' triggers); heal/shield lines are never skipped on isolation. No HP pool at scope, so the stored amount itself is unvalued."
+    },
+    {
+      "slot": "skill2",
+      "kitLine": "Stacks up to 4 times. Continuous.",
+      "status": "IMPLEMENTED",
+      "effectOrReason": "Partially: re-applied every 10 s by the same block (refresh), but the schema's shield effect has no maxStacks, so the 4x cap (=> 100% of her max HP stored) is recorded in caveats, not encoded. No consumer reads stored-heal depth at scope. ⛑ flags[6]."
+    },
+    {
+      "slot": "skill2",
+      "kitLine": "Restores 3.85% final maxHP/s for 5 sec",
+      "status": "IMPLEMENTED",
+      "effectOrReason": "heal {ticks:5, intervalSec:1}, target allies — 5 recovery events over 5 s, keeping on-recovery consumers (Crown-style 'when recovery takes effect') refreshed rather than collapsing an HoT to one event. HP amount not modeled by the schema."
+    },
+    {
+      "slot": "skill2",
+      "kitLine": "■ every 20 sec. Allies w/ cover down.",
+      "status": "SKIPPED",
+      "effectOrReason": "No cover model and no expressible target set ('allies whose cover has been destroyed'); the block's sole payload is the cover rebuild below, which emits neither a recovery nor a shield event, so there is no tandem channel to preserve. Verbatim in unmodeled.skill2."
+    },
+    {
+      "slot": "skill2",
+      "kitLine": "Rebuilds cover with 100% HP.",
+      "status": "SKIPPED",
+      "effectOrReason": "Cover HP is unmodeled at scope (immortal boss deals no damage); not a heal/shield/DEF/ammo/weapon-state line, so the never-skip rules do not reach it. Verbatim in unmodeled.skill2."
+    },
+    {
+      "slot": "burst",
+      "kitLine": "■ Affects self. / Expansive Armament",
+      "status": "IMPLEMENTED",
+      "effectOrReason": "selfStatus {name:'Expansive Armament Activated', durationSec:10} on trigger burstCast — the kit-named self mode skill1 reads. Duration inferred from Effect 1 ⛑ flags[3]."
+    },
+    {
+      "slot": "burst",
+      "kitLine": "Function: Dorothy awakens the power…",
+      "status": "SKIPPED",
+      "effectOrReason": "Flavor/summary line restating Effect 1 (self buff) + Effect 2 (1-sec random-enemy damage); encoding it would double-book both. Recorded in unmodeled.burst (trimmed per the content gate rather than echoed in full)."
+    },
+    {
+      "slot": "burst",
+      "kitLine": "Effect 1: self Atk Dmg ▲ 40% /10 sec",
+      "status": "IMPLEMENTED",
+      "effectOrReason": "buff attackDamagePct 40, target self, durationSec 10 ('Attack Damage' => additive Damage Up bucket). 'Cannot be removed' inert at scope."
+    },
+    {
+      "slot": "burst",
+      "kitLine": "Effect 2: every 1s, 1 random enemy",
+      "status": "IMPLEMENTED",
+      "effectOrReason": "Trigger identity: the repeat lives inside her own burst block => burstCast-keyed, target enemy. Single random target at scope = the one boss, so 'random' costs nothing."
+    },
+    {
+      "slot": "burst",
+      "kitLine": "Deals 243% of final ATK. Attacks 5x.",
+      "status": "IMPLEMENTED",
+      "effectOrReason": "dot {atkPct:243, durationSec:5, intervalSec:1, crit:true} — a BOUNDED 1-sec repeat, which the dot primitive expresses exactly (interval triggers have no proc cap). crit:true pinned explicitly (riders crit at the caster's sheet rate) rather than riding the DOT_CRIT default; never cores (skill damage); noFb NOT set, since the ticks land inside FB. Proc count is the conservative read ⛑ flags[2]."
+    },
+    {
+      "slot": "burst",
+      "kitLine": "■ All allies: Atk Dmg ▲ 50% /15 sec",
+      "status": "IMPLEMENTED",
+      "effectOrReason": "buff attackDamagePct 50, target allies (includes self, so she nets +90% with Effect 1 — both are additive Damage-Up terms), durationSec 15."
+    }
+  ],
+  "flags": [
+    {
+      "field": "(base stats, not an override field) cadence tuple: hitsPerShot 1 / ammo 120 / reloadFrames 81 / rate_of_fire",
+      "estimate": "Use the datamined SMG cadence as handed over; treat reloadFrames 81 and the (unsupplied) rate_of_fire as provisional.",
+      "reasoning": "ALWAYS-⛑ #1: rate_of_fire and reloadFrames are known-unreliable datamine fields. Her own damage contribution is small, but cadence sets her burst-gauge generation, which decides how often the team reaches Full Burst and therefore how often her 80%-of-ATK and +50% Attack Damage windows open. The error does not stay local to her damage row.",
+      "recipe": "Frame-count one full magazine in a focus recording: pulls from first shot to dry, and reload-start to first shot of the next magazine. Compare the implied pulls/s and reload frames against the datamine; pin in docs/probe-runs.md."
+    },
+    {
+      "field": "override.skill1[1].effects[0].durationSec (80% casterAtkPct) + override.burst[0].effects[0].durationSec (selfStatus)",
+      "estimate": "10 sec, both.",
+      "reasoning": "The kit never states how long 'Expansive Armament Activated' lasts. The only number attached to the mode is Effect 1's 'for 10 sec', so the mode is assumed coterminous with it. If the state actually runs longer (e.g. 15 s, matching the ally Attack Damage line), her single biggest team buff is under-credited by 50%; if the state is burst-window-only (10 s is already that), this is right.",
+      "recipe": "Focus recording of a rotation she bursts: time the mode's on-screen state icon from cast to lapse, and independently watch an ally's ATK readout for the frame it drops back. The two should agree; if they do not, the icon is the mode and the ATK drop is the buff."
+    },
+    {
+      "field": "override.burst[1].effects[0] (dot durationSec / atkPct) — split-vs-merge on 'Attacks 5 times'",
+      "estimate": "5 total procs of 243% (durationSec 5, intervalSec 1) = 1215% of final ATK per burst. ALTERNATIVE: 5 hits per second-activation across the 10 s mode = 50 x 243% = 12150%, i.e. 10x.",
+      "reasoning": "ALWAYS-⛑ #5. 'Activates every 1 sec' + 'Attacks 5 times' admits two readings: 5 is the number of ACTIVATIONS (my model, bounding the repeat at 5 s) or the number of HITS PER activation (with the mode's 10 s bounding the repeat). The official kit format does commonly use 'Attacks N time(s)' for hits-per-activation, which argues for the merge reading — but that reading puts a Burst-II Supporter's burst damage in nuke territory, and nothing in the prose bounds the repeat except the 10 s I already had to infer (flags[2] above). Two inferences stacked multiplicatively is exactly where a blind parser should refuse to guess precisely, so I took the conservative read and am flagging the 10x rather than shipping it silently.",
+      "recipe": "Popup-read one burst in a focus recording: count damage numbers per second (1 vs 5) and count the seconds they keep appearing (5 vs 10). Cross-check the per-hit magnitude against her sheet ATK x 2.43 x the active Damage-Up stack — if each popup reads ~243% the hits are separate instances; if it reads ~1215% they are merged into one number per second."
+    },
+    {
+      "field": "override.skill1[1].trigger (burstCast vs fullBurstEnter)",
+      "estimate": "burstCast — fires only on rotations Dorothy: Goddess herself casts.",
+      "reasoning": "HARD RULE on trigger fidelity: the gate is a self mode granted by her OWN burst block, so it is burst-cast, never full-burst-enter. Keying it to fullBurstEnter would OVER-CREDIT in any comp with another Burst II unit that takes the stage-2 slot instead of her. As a Burst II with a 20 s cooldown she does take most stage-2 slots, so the two readings coincide on a single-B2 comp and diverge only in double-B2 comps — which is precisely where a grader would not notice the error.",
+      "recipe": "Run a two-Burst-II comp and confirm the 80% ally-ATK buffApply (stat casterAtkPct, flat-resolved) appears ONLY on rotations where her burstCast event fires, not on every fullBurstStart."
+    },
+    {
+      "field": "override.skill1[0].effects[0] (hitRatePct 22.37) — Hit-Rate => core magnitude",
+      "estimate": "Ship the literal 22.37 and let the engine's hrCoreMult convert it; the CONVERSION, not the kit number, is the unmeasured quantity.",
+      "reasoning": "ALWAYS-⛑ #7: the core-hit lift a given Hit Rate percentage actually buys is a measured-only engine parameter, derived rather than kit-stated. Her 22.37 is self-scoped, so the error is confined to her own core rate and does not propagate to the team.",
+      "recipe": "Existing-artifact first (non-negotiable #8): if a scripts/tests/engine pin or a docs/probe-data entry already anchors hrCoreMult for another Hit-Rate carrier, that IS the independent method — run it and stop. Only if none exists, compare her core-hit fraction in a focus recording against an otherwise-identical run with HRCORE=0."
+    },
+    {
+      "field": "override.skill2[0].effects[1] (shield maxHpPct 25) — stored-healing encoded as a shield",
+      "estimate": "Emit it as a shield event, maxHpPct 25, no duration (permanent at scope); 4-stack cap unencoded.",
+      "reasoning": "Prior 4 forbids skipping heal/shield lines on isolation, since a teammate's on-shielded trigger may consume them. But 'stores excess healing' is a stored-heal barrier, and whether the game counts it as a Shield for 'if a Shield is set in front of this unit' gates is UNKNOWN — this encoding could hand a partner a shield-gated buff the real kit never opens. It is the modeling choice most likely to be wrong in the OVER-crediting direction, so it needs adjudication, not just a passing note.",
+      "recipe": "Take any unit with a requiresShielded / 'shielded' trigger into a comp with her and watch the partner's gated buff: if the real kit's stored healing does not satisfy the shield check, the buff should never fire from her skill2 alone. Until that is run, treat the shield event as a HYPOTHESIS and consider dropping it to a heal-only block."
+    },
+    {
+      "field": "override.burst[1].effects[0].noFb (deliberately unset) — per-kit noFb",
+      "estimate": "OFF: the ticks take the +50% Full Burst major by landing timing.",
+      "reasoning": "ALWAYS-⛑ #6 — per-kit noFb is measured-only and defaults off. Prior 9's 'burst-cast damage is FB-exempt' carve-out is about INSTANT on-cast hits that land before the FB window opens; these ticks start 1 s after the cast, inside the window, so the carve-out does not apply. Setting noFb here on the strength of the cast keying would under-credit the whole burst by a third.",
+      "recipe": "Compare one tick's popup magnitude inside Full Burst against the same tick after the window ends (if the repeat outlives FB) — a clean 1.5x ratio confirms noFb stays off."
+    },
+    {
+      "field": "override.skill2[0].trigger.sec (interval first-fire phase)",
+      "estimate": "First fire at t=10 s (engine convention), not t=0.",
+      "reasoning": "'Activates every 10 sec' does not say whether the first activation is at battle start or after one full period. The convention costs one heal/shield cycle at the head of the fight. Her skill2 carries no damage, so the impact is limited to how early an on-recovery partner's buff first comes up.",
+      "recipe": "Read the first recovery popup's timestamp in a focus recording; if it lands at ~0 s rather than ~10 s, the block needs a battle-start companion."
+    },
+    {
+      "field": "override.skill2[0].effects[1] — stored-heal pool steady state (4 stacks)",
+      "estimate": "No steady-state trajectory derived; pool depth treated as irrelevant at scope.",
+      "reasoning": "ALWAYS-⛑ #4 normally wants a derived ramp for a stack/currency pool, but this pool is fed by EXCESS HEALING against an immortal boss that deals no damage — 'excess' is undefined at scope, nothing consumes the pool, and no kit line of hers scales off its depth. Deriving a trajectory here would be inventing a number with no consumer, which is the fudge the prime directive forbids.",
+      "recipe": "Only becomes measurable in a scope with incoming boss damage. If an HP pool is ever modeled, derive from: healing delivered per 10 s cycle minus HP missing, capped at 25% max HP per stack, 4 stacks."
+    }
+  ],
+  "model": "claude-opus-5"
+}
