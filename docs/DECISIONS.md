@@ -6852,3 +6852,30 @@ red-by-design 2026-09-01, "the evidence favours landing"; the call was made 2026
   upstream alias change on a still-linked row). The regression snapshot did not move.
 - **Not a model change** — these are the pre-break datamine/curated values the existing gates pin;
   the upstream fix is an owner action in docs/handoffs/QUEUE.md.
+
+## Dorothy: Goddess enters the sim — no engine change; "Attacks N times" on a per-second effect reads per activation (2027-01-01)
+
+- **Roster.** The daily new-unit watch synced Dorothy: Goddess (`dorothy-goddess` — SMG / Supporter /
+  Water / Pilgrim, Burst II, cd 20s), a variant distinct from the base AR unit and from
+  `dorothy-serendipity`. Every kit line maps onto an existing primitive: battle-start self Hit Rate /
+  ATK / Max HP + `advantageVs` Wind; her burst's Expansive Armament Activated state as a burstCast-keyed
+  10-second window (all allies ATK ▲ 80% of her ATK — the `label` Shared Delusion precedent); the S2
+  heal as `interval` 10 → `heal` ticks 5; burst self Attack Damage ▲ 40% / 10s, a 10-second 1/s `dot`,
+  and all allies Attack Damage ▲ 50% / 15s. No engine edit.
+- **Burst Effect 2 — "Activates every 1 sec … Deals 243% of final ATK as damage. Attacks 5 times." —
+  reads as 5 hits on EVERY one-second activation** (10 ticks × 1215% = 12150% per cast), not as 5
+  activations in total (1215% per cast). All four blind roles (S2b fable-5 + fable-5-1, S5/S6 opus-5)
+  chose the 5-in-total reading; the driver shipped the per-activation one because the repo's existing
+  labeled precedent is the same template — `little-mermaid`'s "Activates every 1 sec … Attacks
+  sequentially 4 times", modeled as 4 hits per activation and footage-checked on that unit — and
+  because the game words an activation cap "Activates up to N time(s)", not "Attacks N times". Both S7
+  judges returned GO 1.0 with this as the one documented high-severity gotcha; the binding judge noted
+  the magnitude-plausibility signal (under this reading she out-damages her Burst III carries) leans
+  the other way. It is a 10× swing on her whole burst damage and stays MEASUREMENT-GATED (⚑ in the
+  override; recipe: count her 243%-sized popups after one cast — 50 vs 5). Owner spot-check #1.
+- **The Expansive Armament Activated state lasts 10 seconds** (read off Effect 1's "for 10 sec"; the
+  state's own duration is not printed). It bounds both the ally ATK window and the Effect 2 tick count.
+  ⚑ measurement-gated.
+- **The excess-healing store is unmodeled, not a shield proxy** (the S6 blind override encoded it as a
+  `shield`): the kit says "Stores excess healing" with no Shield wording, and a shield event would fire
+  teammates' `shielded` triggers from a healing bank.
