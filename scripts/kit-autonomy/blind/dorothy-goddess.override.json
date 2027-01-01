@@ -1,0 +1,158 @@
+{
+  "slug": "dorothy-goddess",
+  "skill1": [
+    {
+      "slot": "skill1",
+      "trigger": {
+        "kind": "battleStart"
+      },
+      "target": {
+        "kind": "self"
+      },
+      "effects": [
+        {
+          "kind": "buff",
+          "stat": "hitRatePct",
+          "value": 22.37
+        },
+        {
+          "kind": "buff",
+          "stat": "atkPct",
+          "value": 30
+        },
+        {
+          "kind": "buff",
+          "stat": "targetMaxHpPct",
+          "value": 30
+        },
+        {
+          "kind": "advantageVs",
+          "element": "Wind"
+        }
+      ]
+    },
+    {
+      "slot": "skill1",
+      "trigger": {
+        "kind": "burstCast"
+      },
+      "target": {
+        "kind": "allies"
+      },
+      "effects": [
+        {
+          "kind": "buff",
+          "stat": "casterAtkPct",
+          "value": 80,
+          "durationSec": 10
+        }
+      ]
+    }
+  ],
+  "skill2": [
+    {
+      "slot": "skill2",
+      "trigger": {
+        "kind": "interval",
+        "sec": 10
+      },
+      "target": {
+        "kind": "allies"
+      },
+      "effects": [
+        {
+          "kind": "heal",
+          "ticks": 5,
+          "intervalSec": 1
+        },
+        {
+          "kind": "shield",
+          "maxHpPct": 25
+        }
+      ]
+    }
+  ],
+  "burst": [
+    {
+      "slot": "burst",
+      "trigger": {
+        "kind": "burstCast"
+      },
+      "target": {
+        "kind": "self"
+      },
+      "effects": [
+        {
+          "kind": "selfStatus",
+          "name": "Expansive Armament Activated",
+          "durationSec": 10
+        },
+        {
+          "kind": "buff",
+          "stat": "attackDamagePct",
+          "value": 40,
+          "durationSec": 10
+        }
+      ]
+    },
+    {
+      "slot": "burst",
+      "trigger": {
+        "kind": "burstCast"
+      },
+      "target": {
+        "kind": "enemy"
+      },
+      "effects": [
+        {
+          "kind": "dot",
+          "atkPct": 243,
+          "durationSec": 5,
+          "intervalSec": 1,
+          "crit": true
+        }
+      ]
+    },
+    {
+      "slot": "burst",
+      "trigger": {
+        "kind": "burstCast"
+      },
+      "target": {
+        "kind": "allies"
+      },
+      "effects": [
+        {
+          "kind": "buff",
+          "stat": "attackDamagePct",
+          "value": 50,
+          "durationSec": 15
+        }
+      ]
+    }
+  ],
+  "unmodeled": {
+    "skill1": [],
+    "skill2": [
+      "Activates every 20 sec. Affects all allies whose cover has been destroyed.",
+      "Rebuilds cover with 100% HP."
+    ],
+    "burst": [
+      "Function: <flavor restatement of Effect 1 + Effect 2; no independent mechanic> (trimmed per content gate)"
+    ]
+  },
+  "caveats": [
+    "HYPOTHESIS override: every magnitude is the literal kit number, but every TRIGGER WINDOW below is inferred, not stated.",
+    "Burst Effect 2 repeat count is the load-bearing ambiguity: 'Activates every 1 sec … Attacks 5 times' is modeled CONSERVATIVELY as 5 total 1-sec procs (dot durationSec 5, intervalSec 1). The merge reading — 5 hits PER second-activation across the 10 s mode = 50 instances — is 10x this total. ⚑ flags[2].",
+    "Skill1's 'only while in the Expansive Armament Activated state' ally ATK line is keyed to her OWN burstCast + durationSec 10, NOT requiresSelfStatus: the only opener of that state is her own burst block, and a passive-trigger block carrying requiresSelfStatus would be evaluated at setup (status closed) and die for the fight, while a burstCast-triggered block gated on a status opened by a different slot on the SAME frame has undefined ordering. Trigger identity is still kit-faithful per the HARD RULE (self mode in the unit's own burst block => burst-cast): it fires only on rotations she bursts.",
+    "The 10 s mode length is borrowed from burst Effect 1's stated 'for 10 sec'. The kit never states how long Expansive Armament Activated itself lasts; if it outlives the 40% Attack Damage line, both the selfStatus duration and the skill1 80%-of-caster-ATK window are UNDER-credited.",
+    "Burst dot ticks land INSIDE the Full Burst window, so noFb is deliberately NOT set (FB-by-timing default ON). The prior-9 'burst-cast damage is FB-exempt' rule applies to instant on-cast hits, which this is not — the first tick is 1 s post-cast.",
+    "'This effect cannot be removed' (skill1 element conversion, burst Effect 1) is inert at scope: nothing in-sim cleanses buffs.",
+    "Skill1's self Max HP +30% is offensively inert today (she carries no atkOfMaxHpPct conversion) but is kept per the HP-scaler prior as a future consumer feed.",
+    "Skill2's stored-excess-healing pool is encoded as a shield event so heal/shield-synergy partners (on-shielded triggers) see it; the 4-stack cap (=> up to 100% of her max HP stored) has no schema expression and no consumer at scope. Whether the real stored-heal barrier counts as a Shield for 'if a Shield is set' gates is UNKNOWN. ⚑ flags[6].",
+    "Weapon-swap shot economy: N/A — no weaponSwap line anywhere in this kit, so the usual swap ⚑ does not apply.",
+    "noRange not set anywhere (engine-automatic, per methodology)."
+  ],
+  "note": "PARSER BASELINE (HYPOTHESIS — NOT a validated model). Every ⚑ below is an UNMEASURED estimate; hand-tune + record against a real fight before trusting any number. Blind second read of the kit prose only (no test/override/probe data consulted). Load-bearing guesses, in order of damage impact: (1) burst Effect 2 read as 5 total 1-sec procs of 243% rather than 5 hits per proc across the 10 s mode — a 10x swing on her entire burst damage; (2) the 10 s Expansive Armament window inferred from Effect 1, which sets BOTH the selfStatus length and the skill1 ally 'ATK +80% of skill user's ATK' uptime — her single largest team contribution; (3) that ally 80% line keyed to her own burstCast (fires only on rotations she bursts) instead of any team Full Burst. Skill2 is modeled for its TANDEM value only (recovery + shield events for on-heal / on-shield partners); no HP pool, no cover, so its defensive payload is intentionally unvalued rather than skipped.",
+  "hasPierce": false
+}
