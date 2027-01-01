@@ -64,8 +64,8 @@ override files carry it. "Carriers" counts structural occurrences only — a uni
 | --- | --- | --- | --- | --- | --- |
 | `atkOfCasterMaxHpPct` | FinalATK | flat ATK add of `% × caster's liveMaxHp` snapshotted at apply; stored as `casterAtkPct` | always | 1 | maxwell-ordinary-mechanic |
 | `atkOfMaxHpPct` | FinalATK | flat ATK add of `% × liveMaxHp`, **re-read every frame** | always | 5 | 2b, cinderella, drake-great-villain, laplace-ultimate-hero, maiden-ice-rose |
-| `atkPct` | FinalATK | `staticAtk × (1 + Σ/100)` — dilutes against other ATK ▲% | always | 85 | a2, ada, ade-agent-bunny, aigis, alice, anis-star, anne-miracle-fairy, arcana-fortune-mate, … |
-| `casterAtkPct` | FinalATK | flat ATK add, resolved at apply to `caster.staticAtk × %` — does NOT dilute | always | 53 | ada, ade, ade-agent-bunny, aigis, anchor-innocent-maid, anis-sparkling-summer, anis-star, arcana, … |
+| `atkPct` | FinalATK | `staticAtk × (1 + Σ/100)` — dilutes against other ATK ▲% | always | 86 | a2, ada, ade-agent-bunny, aigis, alice, anis-star, anne-miracle-fairy, arcana-fortune-mate, … |
+| `casterAtkPct` | FinalATK | flat ATK add, resolved at apply to `caster.staticAtk × %` — does NOT dilute | always | 54 | ada, ade, ade-agent-bunny, aigis, anchor-innocent-maid, anis-sparkling-summer, anis-star, arcana, … |
 | `defPct` | FinalATK | ENEMY-targeted at a nonzero value: scales cfg.bossDef by (1 + Σ/100), floor 0 (the DEF ▼ channel, 2026-08-10); SELF/ally-targeted stays read by nothing — own DEF does not enter own damage | enemy-targeted buffs only; sub-0.1% at the graded surfaces (scope-lock bossDef 140), live at the web raid DEF defaults | 35 | aigis, anchor, anis, bay, centi, crow, crown, crust, … |
 | `highestAllyAtkPct` | FinalATK | flat ATK add of `max(all staticAtk) × %` at apply; stored as `casterAtkPct` | always | 1 | guilty |
 | `critDamagePct` | Major (crit) | additive pp into `critBonus` (base `(critDamage−100)/100`) | crit-eligible instances | 29 | admi, aria, diesel-winter-sweets, dolla, emma-tactical-upgrade, epinel, guillotine, isabel, … |
@@ -76,7 +76,7 @@ override files carry it. "Carriers" counts structural occurrences only — a uni
 | `elementDamagePct` | Element | additive pp on the 1.1 advantage base | elemental advantage only | 0 | _none_ |
 | `chargeDamageMultPct` | Charge | scales the BASE charge term (`baseCharge × %`), like the doll/collection lines | charge instances only | 2 | admi, helm |
 | `chargeDamagePct` | Charge | flat percentage points added AFTER the base term | charge instances only | 16 | a2, alice, ein, emilia, eunhwa, eunhwa-tactical-upgrade, guilty-mighty-bunny, himeno, … |
-| `attackDamagePct` | DamageUp | additive pp — the unflavored member every instance reads | always | 56 | ade-agent-bunny, anchor-innocent-maid, anis-star, arcana, arcana-fortune-mate, asuka, asuka-wille, avistar, … |
+| `attackDamagePct` | DamageUp | additive pp — the unflavored member every instance reads | always | 57 | ade-agent-bunny, anchor-innocent-maid, anis-star, arcana, arcana-fortune-mate, asuka, asuka-wille, avistar, … |
 | `burstSkillAoeDamagePct` | DamageUp | additive pp (⚑ placement per the "○○ Damage ▲" family rule, unmeasured) | burst-slot hits tagged burstDesc:'allEnemies' | 1 | trina |
 | `burstSkillSingleDamagePct` | DamageUp | additive pp (⚑ placement per the "○○ Damage ▲" family rule, unmeasured) | burst-slot hits tagged burstDesc:'singleEnemy' | 1 | jackal |
 | `pierceDamagePct` | DamageUp | additive pp | Pierce-tagged shots (`hasPierce` / live `gainPierce` / per-shot tag) | 11 | ade-agent-bunny, d-killer-wife, diesel, dorothy-serendipity, grave, mari, milk-blooming-bunny, mint, … |
@@ -93,7 +93,7 @@ override files carry it. "Carriers" counts structural occurrences only — a uni
 | `casterMaxHpPct` | Max HP | flat Max HP grant of `caster.maxHp × %`, stored as `maxHpFlat` | feeds an ATK conversion only when self-granted (e3 rule) | 12 | ade, anis-star, avistar, cinderella, drake-great-villain, mary-bay-goddess, mast, maxwell-ordinary-mechanic, … |
 | `highestAllyMaxHpPct` | Max HP | flat Max HP grant of `max(all maxHp) × %` at apply, stored as `maxHpFlat` | feeds an ATK conversion only when self-granted (e3 rule) | 2 | quency, sin |
 | `maxHpPct` | Max HP | converted at build time to a `maxHpFlat` SELF-grant (Vigor cube path); no kit carrier | feeds the holder’s own ATK conversion | 0 | _none_ |
-| `targetMaxHpPct` | Max HP | flat Max HP grant of the TARGET's own `maxHp × %`, stored as `maxHpFlat` | feeds an ATK conversion only when self-granted (e3 rule) | 18 | 2b, belorta-pumpkin-witch, blanc, delta, diesel, folkwang, label, laplace-ultimate-hero, … |
+| `targetMaxHpPct` | Max HP | flat Max HP grant of the TARGET's own `maxHp × %`, stored as `maxHpFlat` | feeds an ATK conversion only when self-granted (e3 rule) | 19 | 2b, belorta-pumpkin-witch, blanc, delta, diesel, dorothy-goddess, folkwang, label, … |
 | `maxAmmoFlat` | Ammo | flat rounds added on top of the percentage scaling | always | 12 | emilia, grave, himeno, mica, n102, neon, nihilister, noir, … |
 | `maxAmmoPct` | Ammo | additive pp with the doll ammo line in `maxAmmo()` | always | 16 | alice-wonderland-bunny, anis-sparkling-summer, chime, diesel, drake, eve, k, liter, … |
 | `reloadSpeedClamp` | Reload | OVERRIDES additive `reloadSpeedPct`; most recent active clamp wins | when a clamp buff is active | 3 | asuka-wille, exia, jill |
@@ -103,7 +103,7 @@ override files carry it. "Carriers" counts structural occurrences only — a uni
 | `fireRatePct` | Fire cadence | same consumer as `attackSpeedPct` — two names, one sum | always | 0 | _none_ |
 | `chargeSpeedPct` | Charge time | SUBTRACTIVE on charge frames, capped at 100%, floor 1 frame | charge weapons | 11 | a2, alice, belorta, emilia, eunhwa, liberalio, mana, maxwell, … |
 | `chargeTimeClamp` | Charge time | OVERRIDES additive `chargeSpeedPct`; fixed seconds, also accepted as a `weaponSwap` field | charge weapons | 2 | anis-star, snow-white-heavy-arms |
-| `hitRatePct` | Core geometry | shrinks the accuracy circle → raises ACR (`acrForHR`); no damage bucket of its own | AR/SMG/SG core rolls (`HRCORE`/UNIGEO) | 20 | anchor-innocent-maid, aria, asuka, chisato, dorothy-serendipity, drake, jill, leona, … |
+| `hitRatePct` | Core geometry | shrinks the accuracy circle → raises ACR (`acrForHR`); no damage bucket of its own | AR/SMG/SG core rolls (`HRCORE`/UNIGEO) | 21 | anchor-innocent-maid, aria, asuka, chisato, dorothy-goddess, dorothy-serendipity, drake, jill, … |
 | `burstGenPct` | Burst gauge | kit buffs multiply as `(1 + Σ/100)`; cube/OL-sourced burst-gen is a SEPARATE `burstGenMult` factor, so the two multiply rather than add | always | 9 | alice-wonderland-bunny, anis-star, grave, label, mana, mica-snow-buddy, neon-vision-eye, rupee-winter-shopper, … |
 | `skillCooldownReductionSec` | Skill cooldown | shortens the effective period of `interval`-trigger blocks while the buff is live | interval-trigger skills on the buff holder | 2 | dorothy, marian-queen |
 | `extraHitDamagePct` | New instance | spawns a per-pull rider hit of `value × hitsPerShot` %ATK — `category:'burst'`, crits (`RIDERCRIT`), never cores/ranges | per trigger pull | 4 | modernia, nayuta, neon-blue-ocean, neon-vision-eye |

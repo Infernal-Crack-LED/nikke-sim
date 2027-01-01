@@ -10,6 +10,7 @@
     "skill1": [],
     "skill2": [
       "Stores excess healing, up to 25% of the skill user's max HP. Stacks up to 4 times. This effect is continuous.",
+      "Restores HP equal to 3.85% of the skill user's final max HP every second for 5 sec. — magnitude only: the recovery CADENCE (every 10 sec, 5 ticks 1 sec apart) IS modeled (heal ticks:5 intervalSec:1, skill2 slot), which drives on-recovery consumers; the HP amount has no engine consumer (no HP pool), so the number is unmodeled.",
       "■ Activates every 20 sec. Affects all allies whose cover has been destroyed.\nRebuilds cover with 100% HP."
     ],
     "burst": []

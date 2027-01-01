@@ -11,20 +11,20 @@
 
 | Reason | Entries | Share |
 | --- | --- | --- |
-| Defensive / HP / shield / aggro | 221 | 44.7% |
-| Missing engine primitive / trigger | 102 | 20.6% |
-| Other / see caveats | 94 | 19.0% |
-| Out-of-domain / parser unsupported | 39 | 7.9% |
+| Defensive / HP / shield / aggro | 224 | 45.1% |
+| Missing engine primitive / trigger | 102 | 20.5% |
+| Other / see caveats | 94 | 18.9% |
+| Out-of-domain / parser unsupported | 39 | 7.8% |
 | Weapon-state / shot-count approximation | 13 | 2.6% |
 | Partless boss | 10 | 2.0% |
 | RNG / probabilistic | 6 | 1.2% |
 | Self-status / stack gate | 5 | 1.0% |
 | Measurement-gated / unverified cadence | 4 | 0.8% |
-| **Total** | **494** | 100.0% |
+| **Total** | **497** | 100.0% |
 
 ## Entries by reason
 
-### Defensive / HP / shield / aggro (221)
+### Defensive / HP / shield / aggro (224)
 
 **A2** (a2)
 
@@ -263,6 +263,16 @@ ATK ▼ 19.93% for 10 sec. — enemy ATK ▼ is dropped at dispatch: no incoming
 - **skill1:** Recovers 12.96% of the skill user's final Max HP as HP.
   - *Why:* UNMODELED (verbatim, L2/L3/L8 — all inert for DPS at scope): S1 'when attacked in Attract status -> Recovers 12.96% final Max HP' (the `attacked` trigger exists, types.ts, but no incoming-damage event feeds it in v1; boss deals no damage) and 'after landing 150 normal attacks in Attract status -> Stack count of buffs ▲1' (gated on an unmodeled self-Attract status; the +1 grant is expressible via `addStack` but the Attract-window gate is not, and the grant-vs-cap-raise reading of this sentence is disputed on record — rupee ⚑4); burst 'Attract: Taunt all enemies for 10s' (no taunt/Attract primitive; tanking is out of domain for a DPS sim)
 - **burst:** Attract: Taunt all enemies for 10 sec.
+  - *Why:* See unit note / caveats
+
+**Dorothy: Goddess** (dorothy-goddess)
+
+- **skill2:** Stores excess healing, up to 25% of the skill user's max HP. Stacks up to 4 times. This effect is continuous.
+  - *Why:* See unit note / caveats
+- **skill2:** Restores HP equal to 3.85% of the skill user's final max HP every second for 5 sec. — magnitude only: the recovery CADENCE (every 10 sec, 5 ticks 1 sec apart) IS modeled (heal ticks:5 intervalSec:1, skill2 slot), which drives on-recovery consumers; the HP amount has no engine consumer (no HP pool), so the number is unmodeled.
+  - *Why:* Expansive Armament Activated DURATION (⚑): the state's own duration is not stated in the kit; it is read off Effect 1's 'for 10 sec', which bounds both the all-allies ATK ▲ 80% of her ATK window and the number of Effect 2 ticks (10). Estimate: 10 sec (shipped). Recipe: footage — time the ally ATK-up icon / her 1-per-second damage popups after a cast. Tier: MEASUREMENT-GATED.
+- **skill2:** ■ Activates every 20 sec. Affects all allies whose cover has been destroyed.
+Rebuilds cover with 100% HP.
   - *Why:* See unit note / caveats
 
 **Emma** (emma)
