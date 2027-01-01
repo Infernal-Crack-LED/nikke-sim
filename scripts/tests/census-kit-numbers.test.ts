@@ -275,6 +275,10 @@ describe('roster calibration — scored against the sweep-reviewed slice', () =>
       'asuka-wille',
       'bready',
       'diesel',
+      // `dorothy-goddess` (Dorothy: Goddess): her burst Effect 2 "243% … Attacks 5 times" IS
+      // encoded — aggregated to one 1215% dot tick per 1-second activation (5 × 243%) — so the 243
+      // cannot be digit-matched. Dispositioned 2027-01-01 (kit-autonomy gauntlet).
+      'dorothy-goddess',
       // `drake-great-villain` (Drake: Great Villain, NOT base drake): her "Removes 100% of ammo"
       // IS encoded — `consumeAmmo fraction: 1` on fullBurstEnd — so the 100 cannot be digit-matched,
       // exactly the instantReload case above. Dispositioned 2026-09-03 (kit-autonomy gauntlet).

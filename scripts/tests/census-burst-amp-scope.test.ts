@@ -216,8 +216,15 @@ describe('burst-amp scope census — the roster invariant', () => {
     // What survives as a near miss is a clause off by a word that MEANS something: `viper`'s
     // "Affects 1 designated enemy unit(s)" is a different targeting rule, not a respelling, so
     // she stays a genuine non-match. The two must never be conflated.
+    // `dorothy-goddess` (Dorothy: Goddess): her burst Effect 2 reads "Affects 1 random enemy
+    // unit(s)" — "random" is a targeting rule, not a respelling, so she too stays a genuine
+    // non-match (and that damage is a dot, amp-ineligible by the engine gap regardless).
     const affected = rows.filter((r) => r.nearMisses.length).map((r) => r.slug);
-    expect(affected).toEqual(['viper']);
+    expect(affected).toEqual(['dorothy-goddess', 'viper']);
+    expect(row('dorothy-goddess').nearMisses.map((n) => n.inserted)).toEqual([
+      'random',
+    ]);
+    expect(row('dorothy-goddess').tags).toEqual([]);
     expect(row('viper').nearMisses.map((n) => n.inserted)).toEqual([
       'designated',
     ]);

@@ -94,10 +94,16 @@ describe('release dates are well-formed', () => {
   //
   // 2026-12-04: quiry-blind-rudolph entered the roster from the blablalink seed with no Synergy row
   // and no date source, so she joins the list until her row lands upstream.
+  //
+  // 2027-01-01: dorothy-goddess entered the roster through the daily sync with no Synergy row and no
+  // MANUAL_RELEASE_DATES entry, so she joins the list the same way until a date source lands.
   it('only the Synergy-rowless units have no release date', () => {
     const undated = Object.entries(characters)
       .filter(([, c]) => c.releaseDate == null)
       .map(([slug]) => slug);
-    expect([...undated].sort()).toEqual(['quiry-blind-rudolph']);
+    expect([...undated].sort()).toEqual([
+      'dorothy-goddess',
+      'quiry-blind-rudolph',
+    ]);
   });
 });

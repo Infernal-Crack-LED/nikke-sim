@@ -1,0 +1,139 @@
+{
+  "note": "Dorothy: Goddess (slug dorothy-goddess) — SMG/Supporter/Water/Pilgrim, Burst II cd 20s, ammo 120. A variant, distinct from the base AR/Burst I unit and from dorothy-serendipity (SG attacker). Kit-autonomy gauntlet 2027-01-01. SKILL1 (battle start, self, permanent — 'continuously' with no deactivation): Hit Rate ▲ 22.37% (hitRatePct, the engine's core-hit lift), ATK ▲ 30% (atkPct), Max HP ▲ 30% (targetMaxHpPct — kept as its stat; no Max-HP-scaled ATK reader in her kit, so it moves no damage), and 'Converts damage to Elemental Advantage damage against Wind Code enemies' as advantageVs Wind (her damage counts as elementally advantaged vs a Wind boss — the plain ×1.1 element major, no extra Elemental Advantage Damage ▲ magnitude; inert vs every other boss element, and moot vs Fire where Water is already advantaged). 'Activates only while in the Expansive Armament Activated state. Affects all allies. ATK ▲ 80% of the skill user's ATK' = burstCast → all allies (self included — the kit says all allies, not except self) casterAtkPct 80 for 10 sec: Expansive Armament Activated is the state HER burst casts, and its duration is read off Effect 1's 'for 10 sec' (⚑ the state's own duration is not stated). SKILL2: every 10 sec (interval 10, first at t=10) → all allies heal-over-time, 5 recovery events 1 sec apart (heal ticks 5) — no HP pool is modeled; the events exist so on-recovery teammates (crown-style 'when recovery takes effect') see them. The excess-healing store and the cover rebuild are unmodeled (no HP / cover model). BURST (Expansive Armament Activated, all keyed to HER cast): Effect 1 self Attack Damage ▲ 40% for 10 sec (attackDamagePct); Effect 2 'every 1 sec, 1 random enemy, 243% of final ATK, attacks 5 times' = a 10-second dot on the boss, one tick per second (10 ticks, the first 1 sec after the cast), each tick 1215% (= 5 hits × 243%, aggregated — the engine is expected-value, so crit is unaffected, and every tick lands inside the chain/Full Burst window where no burst gauge generates). DoT ticks crit at her rate, never core, never take the range bonus, and take the +50% Full Burst major by landing time — all ten land inside the Full Burst her cast opens 52 frames later. Then all allies Attack Damage ▲ 50% for 15 sec. 'This effect cannot be removed' is display-only (nothing dispels in-sim). All magnitudes verbatim from the level-10 kit text.",
+  "caveats": [
+    "burst Effect 2 HIT COUNT (⚑ structural reading, the load-bearing magnitude of her kit): 'Activates every 1 sec … Attacks 5 times' is modeled as 5 hits of 243% on EVERY 1-second activation across the 10-second state (10 × 1215% = 12150% per cast) — the template little-mermaid's 'Activates every 1 sec … Attacks sequentially 4 times' carries (4 hits per activation, footage-validated on that unit). The alternative reading, 5 activations in total (5 × 243% = 1215% per cast, the periodic effect stopping after 5 sec), is ten times smaller. Estimate: 12150% per cast (shipped) vs 1215%. Recipe: a dorothy-goddess focus recording — count her 243%-sized damage popups after one burst cast: 50 vs 5 is unmistakable. Tier: MEASUREMENT-GATED.",
+    "Expansive Armament Activated DURATION (⚑): the state's own duration is not stated in the kit; it is read off Effect 1's 'for 10 sec', which bounds both the all-allies ATK ▲ 80% of her ATK window and the number of Effect 2 ticks (10). Estimate: 10 sec (shipped). Recipe: footage — time the ally ATK-up icon / her 1-per-second damage popups after a cast. Tier: MEASUREMENT-GATED.",
+    "burst Effect 2 first-tick phase: the first tick lands 1 sec after her cast (dot convention), not on the cast frame. A tick at the cast frame would land before Full Burst opens and miss the +50% major; the convention puts all ten ticks inside Full Burst.",
+    "burst Effect 2 AGGREGATION: each 1-second activation's 5 × 243% is one 1215% instance, so in seeded Monte Carlo runs (cfg.seed) the five hits share one crit roll — expected value is unchanged, per-run variance is wider than five independent rolls."
+  ],
+  "unmodeled": {
+    "skill1": [],
+    "skill2": [
+      "Stores excess healing, up to 25% of the skill user's max HP. Stacks up to 4 times. This effect is continuous.",
+      "Restores HP equal to 3.85% of the skill user's final max HP every second for 5 sec. — magnitude only: the recovery CADENCE (every 10 sec, 5 ticks 1 sec apart) IS modeled (heal ticks:5 intervalSec:1, skill2 slot), which drives on-recovery consumers; the HP amount has no engine consumer (no HP pool), so the number is unmodeled.",
+      "■ Activates every 20 sec. Affects all allies whose cover has been destroyed.\nRebuilds cover with 100% HP."
+    ],
+    "burst": []
+  },
+  "skill1": [
+    {
+      "slot": "skill1",
+      "trigger": {
+        "kind": "battleStart"
+      },
+      "target": {
+        "kind": "self"
+      },
+      "effects": [
+        {
+          "kind": "buff",
+          "stat": "hitRatePct",
+          "value": 22.37
+        },
+        {
+          "kind": "buff",
+          "stat": "atkPct",
+          "value": 30
+        },
+        {
+          "kind": "buff",
+          "stat": "targetMaxHpPct",
+          "value": 30
+        },
+        {
+          "kind": "advantageVs",
+          "element": "Wind"
+        }
+      ]
+    },
+    {
+      "slot": "skill1",
+      "trigger": {
+        "kind": "burstCast"
+      },
+      "target": {
+        "kind": "allies"
+      },
+      "effects": [
+        {
+          "kind": "buff",
+          "stat": "casterAtkPct",
+          "value": 80,
+          "durationSec": 10
+        }
+      ]
+    }
+  ],
+  "skill2": [
+    {
+      "slot": "skill2",
+      "trigger": {
+        "kind": "interval",
+        "sec": 10
+      },
+      "target": {
+        "kind": "allies"
+      },
+      "effects": [
+        {
+          "kind": "heal",
+          "ticks": 5,
+          "intervalSec": 1
+        }
+      ]
+    }
+  ],
+  "burst": [
+    {
+      "slot": "burst",
+      "trigger": {
+        "kind": "burstCast"
+      },
+      "target": {
+        "kind": "self"
+      },
+      "effects": [
+        {
+          "kind": "buff",
+          "stat": "attackDamagePct",
+          "value": 40,
+          "durationSec": 10
+        }
+      ]
+    },
+    {
+      "slot": "burst",
+      "trigger": {
+        "kind": "burstCast"
+      },
+      "target": {
+        "kind": "enemy"
+      },
+      "effects": [
+        {
+          "kind": "dot",
+          "atkPct": 1215,
+          "durationSec": 10,
+          "intervalSec": 1
+        }
+      ]
+    },
+    {
+      "slot": "burst",
+      "trigger": {
+        "kind": "burstCast"
+      },
+      "target": {
+        "kind": "allies"
+      },
+      "effects": [
+        {
+          "kind": "buff",
+          "stat": "attackDamagePct",
+          "value": 50,
+          "durationSec": 15
+        }
+      ]
+    }
+  ]
+}

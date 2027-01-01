@@ -1,0 +1,172 @@
+{
+  "slug": "dorothy-goddess",
+  "kitDescription": "Dorothy: Goddess is a Water SMG Supporter who takes the stage-II burst slot on a 20-second cooldown. Passively she boosts her own Hit Rate, ATK and Max HP, and all of her damage counts as elementally advantaged against Wind enemies (a clean x1.1, on top of her native Water-vs-Fire advantage). Every 10 seconds she heals the whole team each second for 5 seconds, banking any excess healing as a stored reserve, and every 20 seconds she rebuilds any ally's destroyed cover. Her burst enters an 'Expansive Armament' mode: while it lasts she lends every ally a flat chunk equal to 80% of her own ATK, raises her own attack damage by 40%, and automatically strikes a random enemy every second for 243% of her ATK, five hits at a time. The cast also gives the whole team Attack Damage +50% for 15 seconds, outlasting the mode itself.",
+  "convergence": {
+    "s5TestsVsDriverOverride": "RED",
+    "redAssertions": [
+      "S5 'Effect 2 lands exactly 5 rider hits per cast, no range bonus, FB by timing' — expects burst-bucket damage events == 5 x her cast count (reading A, 5 x 243% per cast); the shipped override emits 10 tick events per cast (reading B, 10 x 1215%), so the adapted run fails 'expected 100 to be 50'. This is the one real divergence and is exactly the ambiguity all four blind roles flagged. NOTE: the S5 suite cannot run unmodified at all (its own harness defects: onEvent on the options root instead of cfg, an invented 'burstFirst' effect kind, override-shape predicates applied to buffApply events, a nonexistent unitOf().events field) — those are RECON_ERRORs of the blind test-writer, and convergence was judged on the marked adapted copy (18/19 green, 3 GAP skips, 1 RED)."
+    ]
+  },
+  "lineFindings": {
+    "skill1": [
+      {
+        "kitLine": "Hit Rate ▲ 22.37% continuously",
+        "category": "FAITHFUL",
+        "subkind": null,
+        "driverSaid": "hitRatePct 22.37, battleStart, self, permanent (no expiry).",
+        "blindSaid": "S6 block-identical; S5 green (self-only scope + live core-lift counterfactual); both S2b agree.",
+        "formulaCheck": "hitRatePct feeds the UNIGEO core-lift channel (SMG accuracy circle shrinks with HR, SSOT section 7); magnitude verbatim from prose; the HR-to-core conversion is engine-side and measured-only, correctly not re-derived here.",
+        "fireRateOk": true,
+        "explanation": "Applies once at frame 0 with no expiry; L1 tests pin value, target, frame, and a live (non-parked) effect via the dropped-line counterfactual."
+      },
+      {
+        "kitLine": "ATK ▲ 30% continuously",
+        "category": "FAITHFUL",
+        "subkind": null,
+        "driverSaid": "atkPct 30, battleStart, self, permanent.",
+        "blindSaid": "S6 block-identical; S5 green including the teammates-byte-identical check; both S2b agree (atkPct, not casterAtkPct).",
+        "formulaCheck": "Plain ATK ▲ % dilutes into the (1 + sum ATK%) multiplier on staticAtk per SSOT 1a — the correct stat key for 'ATK ▲ 30%'.",
+        "fireRateOk": true,
+        "explanation": "Timed-reading counterfactual (durationSec 10) diverges as required; permanent encoding matches 'continuously'."
+      },
+      {
+        "kitLine": "Max HP ▲ 30% continuously",
+        "category": "FAITHFUL",
+        "subkind": null,
+        "driverSaid": "targetMaxHpPct 30, self, permanent — kept as its stat; offensively inert (no atkOfMaxHpPct reader in her kit).",
+        "blindSaid": "S6 block-identical; S5 green; both S2b demanded keep-the-stat and inertness, both satisfied.",
+        "formulaCheck": "No Max-HP-scaled damage consumer exists in her kit, so zero damage delta is the correct signature; totals byte-identical with the line dropped, per the test.",
+        "fireRateOk": true,
+        "explanation": "Resolves at apply time to a maxHpFlat event (driver documented this event-shape nuance); exists, self-scoped, moves nothing."
+      },
+      {
+        "kitLine": "Converts dmg to Elem Adv vs Wind",
+        "category": "FAITHFUL",
+        "subkind": null,
+        "driverSaid": "advantageVs {element:'Wind'} — clean x1.1 element major vs a Wind boss, no extra magnitude, inert vs Fire/Iron.",
+        "blindSaid": "S6 block-identical; S5 asserted exactly-one advantageVs and no elemAdvantageDamagePct fabrication; both S2b named the elemAdvantageDamagePct encoding as the trap — driver avoided it.",
+        "formulaCheck": "SSOT 1c: the kit line carries no 'Superior element Damage ▲' magnitude, so eligibility extension at the base 1.1 is the only faithful encoding; the driver's Wind-boss test shows every instance takes elem > 1 and teammates are untouched, the Iron run shows strict inertness.",
+        "fireRateOk": true,
+        "explanation": "The driver went beyond the fixture hazard (Fire control boss makes the line moot) by running Wind and Iron boss fixtures — the line's active and inert cases are both pinned."
+      },
+      {
+        "kitLine": "[Armament] ATK ▲ 80% of user's ATK",
+        "category": "FAITHFUL",
+        "subkind": null,
+        "driverSaid": "casterAtkPct 80 to all allies including self, keyed to HER burstCast, durationSec 10 (state window read off Effect 1, ⚑ documented in caveats).",
+        "blindSaid": "S6 block-identical (same trigger, target, value, duration, same caveat reasoning); S5 green incl. flat-value, uniform-snapshot, and gated-not-permanent checks; both S2b specified exactly this encoding and both named atkPct-80 and fullBurstEnter as the kill-targets.",
+        "formulaCheck": "Caster-ATK grants convert to a non-diluting flat add per SSOT 1a — correct bucket. The test pins the emitted value at 0.80 x staticAtk; see gotcha 3 on the basis question (staticAtk vs 'caster's final ATK' as SSOT 1a phrases it).",
+        "fireRateOk": true,
+        "explanation": "Fires on every one of her ~8-9 casts per 180s in MAIN; never fires BENCHED (she loses stage 2 to crown) — the benched fixture doubles as the fullBurstEnter discriminator, which fires 4 x FB-count there under the counterfactual. Six distinct nearest-wrong models are each run and diverge."
+      }
+    ],
+    "skill2": [
+      {
+        "kitLine": "Stores excess healing, 25%, x4 stacks",
+        "category": "DOCUMENTED_GAP",
+        "subkind": null,
+        "driverSaid": "Unmodeled, verbatim in unmodeled.skill2 — no HP pool in v1, 'excess healing' undefined against a boss that deals no damage.",
+        "blindSaid": "S6 DIVERGED: encoded it as a shield {maxHpPct:25} so on-shielded partners see it — but flagged its own encoding as the choice 'most likely to be wrong in the OVER-crediting direction' needing adjudication. S2b fable-5 pre-emptively named a shield proxy an active mis-model (it fires teammates' 'shielded' triggers from a heal bank that has no Shield wording).",
+        "formulaCheck": "The kit says 'Stores excess healing' — no Shield wording; per the shield-gate rules (SSOT mechanics section 9) a shield event would spuriously open requiresShielded/'shielded' gates on partners. The driver's unmodeled choice is the conservative, correct one.",
+        "fireRateOk": true,
+        "explanation": "JUDGE RULING on the S6 divergence: spurious — the driver's unmodeled entry stands; S6's shield proxy would have been a REAL-GOTCHA (FIDELITY) had the driver shipped it. Decision recorded in the override note."
+      },
+      {
+        "kitLine": "Restores 3.85%/sec for 5 sec",
+        "category": "FAITHFUL",
+        "subkind": null,
+        "driverSaid": "heal {ticks:5, intervalSec:1} on interval{sec:10}, all allies, first fire t=10 (convention).",
+        "blindSaid": "S6 block-identical; S5's behavioural half (teammate on-recovery consumers fed) matches the driver's crown-observer fixture; both S2b demanded 5 recovery events per cycle, not 1 — satisfied.",
+        "formulaCheck": "Tandem-driver line: its only in-sim observable is recovery-trigger consumers. The HEAL fixture isolates correctly — crown's 'when recovery takes effect' attackDamagePct 20.99 is the observer, and the test pins 5 events at 1s spacing across 17 cycles, with ticks:1 and silent-drop counterfactuals both diverging at the exact missing frames.",
+        "fireRateOk": true,
+        "explanation": "Fires every 10s for the whole fight; the first-fire phase (t=10) is the engine convention, correctly left as the standing ⚑ convention rather than re-derived."
+      },
+      {
+        "kitLine": "Rebuilds cover 100% HP every 20s",
+        "category": "DOCUMENTED_GAP",
+        "subkind": null,
+        "driverSaid": "Unmodeled, verbatim — no cover entity in the sim.",
+        "blindSaid": "All four blind roles: unmodeled; S2b specifically demanded no shield proxy here — none shipped.",
+        "formulaCheck": "No expressible target set ('allies whose cover has been destroyed') and no cover model; no tandem channel exists (a cover rebuild emits neither recovery nor shield events).",
+        "fireRateOk": true,
+        "explanation": "Unanimous; correctly documented rather than proxied."
+      }
+    ],
+    "burst": [
+      {
+        "kitLine": "Expansive Armament Activated (state)",
+        "category": "FAITHFUL",
+        "subkind": null,
+        "driverSaid": "No named selfStatus; every state-scoped payload is a burstCast-keyed 10s window (state duration read off Effect 1's 'for 10 sec', ⚑ in caveats).",
+        "blindSaid": "S6 added a selfStatus container but keyed its own 80% lend to burstCast+10s anyway, making the status observationally inert; both S2b accepted burstCast-keyed windows as equivalent, and fable-5's selfStatus suggestion was explicitly declined by the driver with the Shared-Delusion label precedent.",
+        "formulaCheck": "No kit line of hers or any teammate's reads the state by name; a burstCast-anchored 10s window is behaviour-identical to an explicit status of the same duration. Trigger identity (her OWN cast, never fullBurstEnter) is the load-bearing half and is pinned by the BENCHED fixture plus the burstAsFbEnter counterfactual.",
+        "fireRateOk": true,
+        "explanation": "The ⚑ on the state's unstated duration (10s inferred, 15s the trap) is documented with a footage recipe; both blind S2b reviewers independently inferred the same 10s."
+      },
+      {
+        "kitLine": "Effect 1: self Atk Dmg ▲ 40% / 10s",
+        "category": "FAITHFUL",
+        "subkind": null,
+        "driverSaid": "attackDamagePct 40, burstCast, self, durationSec 10.",
+        "blindSaid": "S6 identical (minus the inert selfStatus bundling); S5 green incl. the 300-frame expiry delta vs the 50% line; both S2b agree.",
+        "formulaCheck": "attackDamagePct is the additive DamageUp bucket per SSOT 1e — dilutes with her own 50% team line on her own hits (40+50=90 additive), which is the correct composition.",
+        "fireRateOk": true,
+        "explanation": "Once per cast, self-only, 600f; the all-allies fold counterfactual (the 90% merge trap) diverges via helm's total."
+      },
+      {
+        "kitLine": "Effect 2: every 1s, 243%, 5 times",
+        "category": "DOCUMENTED_GAP",
+        "subkind": null,
+        "driverSaid": "Reading B: dot atkPct 1215 (5 x 243% aggregated per tick), durationSec 10, intervalSec 1 — 10 ticks per cast, 12150% total; ⚑ caveat with both estimates (12150 vs 1215), the popup-count recipe (50 vs 5 popups, unmistakable), tier MEASUREMENT-GATED; justified by the little-mermaid template precedent ('Attacks sequentially 4 times' = 4 hits PER 1s activation, footage-validated in-repo) and the wording convention that activation caps read 'Activates up to N time(s)'.",
+        "blindSaid": "ALL FOUR blind roles read (A): 5 total activations = 1215% per cast (S2b fable-5 with an explicit ⚑, fable-5-1 without one, S5's hit-count assertion, S6's 'conservative' dot 243 x 5s — though S6 itself conceded the official format 'argues for the merge reading'). This is the single S5 RED.",
+        "formulaCheck": "Rider shape is correct under either reading: burst-slot function damage, crit at caster rate, never core, never range, +50% FB by landing time (first tick at cast+60f vs FB open at cast+52f — 1f-level check passes; the one transition-delayed rotation's pre-FB tick is handled). Expected-value aggregation of 5 sub-hits into one 1215% instance is damage-neutral, and gauge-neutral because every tick lands inside the chain/FB window where nothing generates (SSOT section 6). Residual: in Monte Carlo mode 10 aggregated crit rolls differ in VARIANCE (not mean) from 50 per-hit rolls — negligible and worth a note only if seeded spreads are ever read off her.",
+        "fireRateOk": true,
+        "explanation": "The load-bearing ambiguity of the kit, a 10x swing. The driver did NOT ship a silent guess: the divergence is flagged with estimate, recipe, and tier, and the driver's reading is the only one backed by an INDEPENDENT labeled artifact (the footage-validated little-mermaid override) rather than by conservatism. Judged DOCUMENTED_GAP, not a gotcha of the shipped-fact kind — but it is the #1 owner spot-check."
+      },
+      {
+        "kitLine": "All allies: Atk Dmg ▲ 50% / 15 sec",
+        "category": "FAITHFUL",
+        "subkind": null,
+        "driverSaid": "attackDamagePct 50, burstCast, all allies including self, durationSec 15 (900f).",
+        "blindSaid": "S6 block-identical; S5 green; both S2b — fable-5's 'still live at cast+12s' ask is covered by the exact 900f expiry pin, fable-5-1's include-self demand by the target-set pin.",
+        "formulaCheck": "Additive DamageUp; 15s correctly outlives the 10s state (the copy-paste-10s trap is a run counterfactual and diverges on expiry frames).",
+        "fireRateOk": true,
+        "explanation": "4 applies per cast, never on a fullBurstEnter she didn't cause (BENCHED + burstAsFbEnter counterfactual pair)."
+      }
+    ]
+  },
+  "gotchas": [
+    {
+      "subkind": "ENCODING",
+      "slot": "burst Effect 2",
+      "summary": "Hit-count reading (B) shipped — 10 ticks x 1215% = 12150% per cast — against all four blind roles' reading (A) 5 x 243% = 1215%: a 10x swing on her entire burst damage, unresolvable from prose alone.",
+      "evidence": "Kit: 'Activates every 1 sec … Deals 243% of final ATK as damage. Attacks 5 times.' Driver: dot {atkPct:1215, durationSec:10, intervalSec:1} + little-mermaid precedent (same template, 4 hits per 1s activation, footage-validated) + the 'Activates up to N time(s)' wording convention for activation caps. Blind: S2b x2, S5 (the one RED: expected 100 to be 50), S6 all chose 5-total. S6's own audit admits the official format argues for the driver's merge reading.",
+      "documentedByDriver": true,
+      "severity": "high",
+      "suggestedFix": "Needs measurement, not a re-guess: one dorothy-goddess focus recording, count 243%-sized popups after a single burst cast — 50 vs 5 is unmistakable (the driver's own recipe). Until then the shipped ⚑ stands; do not split the difference."
+    },
+    {
+      "subkind": "ENCODING",
+      "slot": "skill1 80% lend + burst state",
+      "summary": "The Expansive Armament state's own duration is never stated in the kit; 10s is inferred from Effect 1 and bounds BOTH the 80% ally lend's uptime and Effect 2's tick count (10 under reading B).",
+      "evidence": "Kit states 'for 10 sec' only on Effect 1; both S2b reviewers and S6 independently inferred the same 10s and named 15s (the ally line) as the trap. Driver caveat 2 flags it with the state-icon footage recipe, tier MEASUREMENT-GATED.",
+      "documentedByDriver": true,
+      "severity": "med",
+      "suggestedFix": "Footage: time the state icon and an ally's ATK readout after her cast; if the state runs 15s, the lend window, the tick count (reading B: 15 ticks), and the selfStatus duration all move together — one measurement settles three encodings."
+    },
+    {
+      "subkind": "ENGINE",
+      "slot": "skill1 80% lend (casterAtkPct basis)",
+      "summary": "The emitted lend is pinned at 0.80 x her STATIC ATK (test green at toBeCloseTo precision 1), but SSOT 1a/11 word the caster-ATK conversion as 'the CASTER's final ATK x X' — which at apply time would include her own permanent +30% atkPct, i.e. 1.04 x staticAtk, ~30% more lend.",
+      "evidence": "Driver test 'is a FLAT add of 80% of HER ATK' expects 0.8 x main.staticAtk and passes, so the engine resolves casterAtkPct off staticAtk. damage-calculation.md 1a: \"'ATK ▲ X% of caster's ATK' buffs convert at application time to a flat add of the caster's final ATK x X\". Both S2b reviewers and S5 ALSO asserted the staticAtk basis — same-model convergence on an engine convention, which is weak evidence; either the doc's 'final ATK' means the sheet/static final (post-gear, pre-buff) and the doc phrasing is loose, or the engine under-credits every caster-ATK lender whose caster self-buffs ATK.",
+      "documentedByDriver": false,
+      "severity": "med",
+      "suggestedFix": "Not a unit fix — an engine/doc reconciliation: owner to rule whether 'of the skill user's ATK' reads the live (buffed) ATK or the sheet value, ideally via one popup pair on any caster-ATK lender with a known self ATK buff; then align either sim.ts or SSOT 1a's wording. Do not change the 80 or the test until ruled."
+    }
+  ],
+  "discriminationOk": true,
+  "faithfulnessScore": "1.0",
+  "verdict": "GO",
+  "verdictRationale": "Every one of the 12 kit lines is FAITHFUL (9) or a DOCUMENTED_GAP (3: the excess-healing store, the cover rebuild, and the ⚑-flagged Effect 2 hit-count reading); there are no silent drops, no undocumented divergences, and the S2d matrix runs a named nearest-wrong counterfactual for every load-bearing assertion (including the benched-fixture fullBurstEnter discriminator both S2b reviewers demanded). The single mechanical RED from the blind S5 suite is precisely the forwarded divergence: Effect 2's 'Attacks 5 times', where all four same-model blind roles chose the conservative 5-total reading and the driver shipped 5-per-activation — the driver's reading is the better-evidenced one (the footage-validated little-mermaid artifact is an INDEPENDENT labeled method; four same-model agents agreeing on conservatism is convergence-as-stability, not correctness) and it ships with estimate, 10x alternative, popup-count recipe, and MEASUREMENT-GATED tier, so it is an acceptable documented decision rather than a fudge — but it is the largest-magnitude open number on this unit and the first thing the owner should popup-count. The S6 shield-proxy for the healing store was judged spurious (it would fire 'shielded' triggers the kit never opens) and the driver's unmodeled entry stands; S5's three harness defects are RECON_ERRORs, not findings. Same-model residuals for the owner, ranked: (1) Effect 2 popup count, 50 vs 5 per cast; (2) the Expansive Armament state duration (10s inferred — it gates the lend uptime AND the tick count); (3) the casterAtkPct basis question (staticAtk in engine+tests vs 'final ATK' in SSOT 1a — every agent in this gauntlet assumed the same basis, which is exactly the shared-prior shape this process cannot self-check). Nothing requires an engine change for this unit; GO.",
+  "model": "claude-fable-5"
+}

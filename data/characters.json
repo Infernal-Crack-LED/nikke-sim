@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-04T14:36:24.935Z",
+  "syncedAt": "2027-01-01T14:00:13.400Z",
   "characters": {
     "2b": {
       "slug": "2b",
@@ -13828,6 +13828,11 @@
         "skill2": "■ Activates when Full Charge is maintained for 0.5 or more sec while this unit is in the Gift (Healing Present) state. Affects all allies.\nIndomitability for 2 sec. Activates once per battle.\n■ Activates when entering Burst Stage 2. Affects self.\nGingerbread Cookies: Attack Damage ▲ 10% for 25 sec. Max number of Gingerbread Cookies: 10. This effect cannot be removed.\n■ Activates when using Burst Skill while having the max number of Gingerbread Cookies. Affects all allies.\nRe-enters Burst Stage 2.\n■ Activates when entering Burst Stage 2. Affects all Wind Code allies.\nElemental Advantage Attack Damage ▲ 10% for 25 sec. Stacks up to 4 times.",
         "burst": "■ Affects self.\nATK ▲ 60% for 10 sec.\n■ Affects all enemies.\nDeals 1100% of final ATK x number of Gingerbread Cookies as additional damage.\nCancels Gingerbread Cookies."
       },
+      "skillCooldownsSec": {
+        "skill1": null,
+        "skill2": null,
+        "burst": 20
+      },
       "role": {
         "weapon": {
           "shot_id": 1052201,
@@ -24661,6 +24666,566 @@
         "maxLevel": 1200,
         "critDamage": 150,
         "resourceId": 233
+      }
+    },
+    "dorothy-goddess": {
+      "slug": "dorothy-goddess",
+      "name": "Dorothy: Goddess",
+      "imageUrl": "https://sg-tools-cdn.blablalink.com/il-19/be-13/30bd28c2b1d69cacd51a0fb637bdc858.png",
+      "weapon": "SMG",
+      "burst": "II",
+      "burstCooldownSec": 20,
+      "class": "Supporter",
+      "element": "Water",
+      "manufacturer": "Pilgrim",
+      "normalAttackMultiplier": 10.12,
+      "coreAttackMultiplier": 250,
+      "ammo": 120,
+      "reloadFrames": 81,
+      "chargeFrames": 0,
+      "chargeMultiplier": 0,
+      "hitsPerShot": 1,
+      "rl3": null,
+      "releaseDate": null,
+      "burstGaugePerShot": 0.1,
+      "treasure": false,
+      "skills": {
+        "skill1": "■ Activates at the start of battle. Affects self.\nHit Rate ▲ 22.37% continuously.\nATK ▲ 30% continuously.\nMax HP ▲ 30% continuously.\nConverts damage to Elemental Advantage damage against Wind Code enemies. This effect is continuous and cannot be removed.\n■ Activates only while in the Expansive Armament Activated state. Affects all allies.\nATK ▲ 80% of the skill user's ATK continuously.",
+        "skill2": "■ Activates every 10 sec. Affects all allies.\nStores excess healing, up to 25% of the skill user's max HP. Stacks up to 4 times. This effect is continuous.\nRestores HP equal to 3.85% of the skill user's final max HP every second for 5 sec.\n■ Activates every 20 sec. Affects all allies whose cover has been destroyed.\nRebuilds cover with 100% HP.",
+        "burst": "■ Affects self.\nExpansive Armament Activated\nFunction: Dorothy awakens the power within her, buffing herself and dealing damage to a random enemy every 1 sec.\nEffect 1: Affects self. Attack Damage ▲ 40% for 10 sec. This effect cannot be removed.\nEffect 2: Activates every 1 sec. Affects 1 random enemy unit(s). Deals 243% of final ATK as damage. Attacks 5 times.\n■ Affects all allies.\nAttack Damage ▲ 50% for 15 sec."
+      },
+      "skillCooldownsSec": {
+        "skill1": null,
+        "skill2": null,
+        "burst": 20
+      },
+      "role": {
+        "weapon": {
+          "shot_id": 1047401,
+          "shot_detail": {
+            "id": 1047401,
+            "damage": 1012,
+            "max_ammo": 120,
+            "shake_id": 2,
+            "ShakeType": "Fire_SMG",
+            "box_width": 0,
+            "fire_type": "Instant",
+            "zoom_rate": 0,
+            "aim_prefab": "base_aim_reference_c474",
+            "box_height": 0,
+            "input_type": "DOWN",
+            "shot_count": 1,
+            "ShakeWeight": 120,
+            "attack_type": "Metal",
+            "camera_work": "camera_work_01",
+            "charge_time": 0,
+            "fire_timing": 0,
+            "penetration": 0,
+            "reload_time": 100,
+            "shot_timing": "Concurrence",
+            "spot_radius": 0,
+            "weapon_type": "SMG",
+            "is_targeting": true,
+            "muzzle_count": 1,
+            "rate_of_fire": 1440,
+            "name_localkey": "Submachine Gun",
+            "prefer_target": "TargetAR",
+            "reload_bullet": 10000,
+            "counter_enermy": "Metal_Type",
+            "multi_aim_range": 0,
+            "spot_last_delay": 20,
+            "core_damage_rate": 25000,
+            "end_rate_of_fire": 1440,
+            "spot_first_delay": 20,
+            "center_shot_count": 0,
+            "reload_start_ammo": 119,
+            "full_charge_damage": 10000,
+            "multi_target_count": 0,
+            "spot_radius_object": 0,
+            "prefer_target_arena": "None",
+            "burst_energy_pershot": 1000,
+            "description_localkey": "■ Affects target(s).\n<color=#00AEFF>Deals {damage}% of ATK as damage.\nDeals {core_damage_rate}% damage when attacking core.</color>",
+            "maintain_fire_stance": 0,
+            "spot_explosion_range": 0,
+            "use_function_id_list": [0],
+            "accuracy_change_speed": 0,
+            "hurt_function_id_list": [0],
+            "spot_projectile_speed": 0,
+            "accuracy_change_pershot": 0,
+            "prefer_target_condition": "None",
+            "rate_of_fire_reset_time": 0,
+            "full_charge_burst_energy": 0,
+            "end_accuracy_circle_scale": 110,
+            "auto_accuracy_change_speed": 0,
+            "rate_of_fire_change_pershot": 0,
+            "start_accuracy_circle_scale": 110,
+            "target_burst_energy_pershot": 2000,
+            "auto_accuracy_change_pershot": 0,
+            "prefer_target_condition_arena": "None",
+            "auto_end_accuracy_circle_scale": 110,
+            "auto_start_accuracy_circle_scale": 110
+          },
+          "bonusrange_max": 35,
+          "bonusrange_min": 15
+        },
+        "burstMeta": {
+          "burst_duration": 1000,
+          "use_burst_skill": "Step2",
+          "burst_apply_delay": 1,
+          "change_burst_step": "Step3"
+        },
+        "skillDetails": {
+          "skill1_id": 2474101,
+          "skill2_id": 2474201,
+          "skill1_table": "StateEffect",
+          "skill2_table": "StateEffect",
+          "skill1_detail": {
+            "id": 2474101,
+            "icon": "icn_skill_atkup_01",
+            "group_id": 24741,
+            "skill_level": 1,
+            "name_localkey": "Goddess's Advent",
+            "next_level_id": 2474102,
+            "level_up_cost_id": 20102,
+            "description_localkey": "■ Activates at the start of battle. Affects self.\n<color=#00AEFF>Hit Rate ▲ {description_value_01}% continuously.\nATK ▲ {description_value_02}% continuously.\nMax HP ▲ {description_value_04}% continuously.\n<word_group=10063>Converts damage to Elemental Advantage damage</word_group> against Wind Code enemies. This effect is continuous and cannot be removed.</color>\n■ Activates only while in the Expansive Armament Activated state. Affects all allies.\n<color=#00AEFF>ATK ▲ {description_value_03}% of the skill user's ATK continuously.</color>",
+            "description_value_list": [
+              {
+                "description_value": [
+                  "13.22",
+                  "14.23",
+                  "15.25",
+                  "16.27",
+                  "17.28",
+                  "18.3",
+                  "19.32",
+                  "20.33",
+                  "21.35",
+                  "22.37"
+                ]
+              },
+              {
+                "description_value": [
+                  "17.72",
+                  "19.08",
+                  "20.45",
+                  "21.81",
+                  "23.18",
+                  "24.54",
+                  "25.91",
+                  "27.27",
+                  "28.64",
+                  "30"
+                ]
+              },
+              {
+                "description_value": [
+                  "47.26",
+                  "50.9",
+                  "54.54",
+                  "58.17",
+                  "61.81",
+                  "65.45",
+                  "69.09",
+                  "72.72",
+                  "76.36",
+                  "80"
+                ]
+              },
+              {
+                "description_value": [
+                  "17.72",
+                  "19.08",
+                  "20.45",
+                  "21.81",
+                  "23.18",
+                  "24.54",
+                  "25.91",
+                  "27.27",
+                  "28.64",
+                  "30"
+                ]
+              },
+              {},
+              {},
+              {},
+              {},
+              {},
+              {},
+              {}
+            ],
+            "info_description_localkey": "Skill 1"
+          },
+          "skill2_detail": {
+            "id": 2474201,
+            "icon": "icn_skill_heal_01",
+            "group_id": 24742,
+            "skill_level": 1,
+            "name_localkey": "Triumph",
+            "next_level_id": 2474202,
+            "level_up_cost_id": 20202,
+            "description_localkey": "■ Activates every {description_value_02} sec. Affects all allies.\n<color=#00AEFF><word_group=10113>Stores excess healing</word_group>, up to {description_value_03}% of the skill user's max HP. Stacks up to {description_value_04} times. This effect is continuous.\nRestores HP equal to {description_value_01}% of the skill user's <word_group=10025>final</word_group> max HP every second for {description_value_07} sec.</color>\n■ Activates every {description_value_05} sec. Affects all allies whose cover has been destroyed.\n<color=#00AEFF><word_group=10016>Rebuilds cover</word_group> with {description_value_06}% HP.</color>",
+            "description_value_list": [
+              {
+                "description_value": [
+                  "1.93",
+                  "2.14",
+                  "2.35",
+                  "2.57",
+                  "2.78",
+                  "2.99",
+                  "3.21",
+                  "3.42",
+                  "3.64",
+                  "3.85"
+                ]
+              },
+              {
+                "description_value": [
+                  "10",
+                  "10",
+                  "10",
+                  "10",
+                  "10",
+                  "10",
+                  "10",
+                  "10",
+                  "10",
+                  "10"
+                ]
+              },
+              {
+                "description_value": [
+                  "12.5",
+                  "13.89",
+                  "15.28",
+                  "16.67",
+                  "18.06",
+                  "19.44",
+                  "20.83",
+                  "22.22",
+                  "23.61",
+                  "25"
+                ]
+              },
+              {
+                "description_value": [
+                  "4",
+                  "4",
+                  "4",
+                  "4",
+                  "4",
+                  "4",
+                  "4",
+                  "4",
+                  "4",
+                  "4"
+                ]
+              },
+              {
+                "description_value": [
+                  "20",
+                  "20",
+                  "20",
+                  "20",
+                  "20",
+                  "20",
+                  "20",
+                  "20",
+                  "20",
+                  "20"
+                ]
+              },
+              {
+                "description_value": [
+                  "80",
+                  "82.22",
+                  "84.44",
+                  "86.66",
+                  "88.88",
+                  "91.1",
+                  "93.32",
+                  "95.54",
+                  "97.76",
+                  "100"
+                ]
+              },
+              {
+                "description_value": [
+                  "5",
+                  "5",
+                  "5",
+                  "5",
+                  "5",
+                  "5",
+                  "5",
+                  "5",
+                  "5",
+                  "5"
+                ]
+              },
+              {},
+              {},
+              {},
+              {}
+            ],
+            "info_description_localkey": "Skill 2"
+          },
+          "ulti_skill_id": 1474301,
+          "ulti_skill_detail": {
+            "id": 1474301,
+            "icon": "icn_skill_c474_ult",
+            "group_id": 14743,
+            "shake_id": 1,
+            "skill_type": "SetBuff",
+            "attack_type": "Water",
+            "skill_level": 1,
+            "counter_type": "Metal_Type",
+            "duration_type": "TimeSec",
+            "name_localkey": "Paradise Regained",
+            "next_level_id": 1474302,
+            "prefer_target": "Random",
+            "resource_name": "c474_ulti",
+            "duration_value": 0,
+            "skill_cooltime": 2000,
+            "level_up_cost_id": 20302,
+            "skill_value_data": [
+              {
+                "skill_value": 0,
+                "skill_value_type": "None"
+              },
+              {
+                "skill_value": 1,
+                "skill_value_type": "Integer"
+              },
+              {
+                "skill_value": 100,
+                "skill_value_type": "Integer"
+              },
+              {
+                "skill_value": 0,
+                "skill_value_type": "None"
+              },
+              {
+                "skill_value": 0,
+                "skill_value_type": "None"
+              }
+            ],
+            "prefer_target_arena": "None",
+            "skill_cooltime_list": [
+              2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000
+            ],
+            "description_localkey": "■ Affects self.\n<color=#00AEFF>Expansive Armament Activated\nFunction: Dorothy awakens the power within her, buffing herself and dealing damage to a random enemy every {description_value_03} sec.\nEffect 1: Affects self. Attack Damage ▲ {description_value_01}% for {description_value_02} sec. This effect cannot be removed.\nEffect 2: Activates every {description_value_03} sec. Affects {description_value_04} random enemy unit(s). Deals {description_value_05}% of <word_group=10025>final</word_group> ATK as damage. Attacks 5 times.</color>\n■ Affects all allies.\n<color=#00AEFF>Attack Damage ▲ {description_value_06}% for {description_value_07} sec.</color>",
+            "description_value_list": [
+              {
+                "description_value": [
+                  "23.63",
+                  "25.44",
+                  "27.25",
+                  "29.06",
+                  "30.87",
+                  "32.68",
+                  "34.49",
+                  "36.3",
+                  "38.11",
+                  "40"
+                ]
+              },
+              {
+                "description_value": [
+                  "10",
+                  "10",
+                  "10",
+                  "10",
+                  "10",
+                  "10",
+                  "10",
+                  "10",
+                  "10",
+                  "10"
+                ]
+              },
+              {
+                "description_value": [
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1"
+                ]
+              },
+              {
+                "description_value": [
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "1"
+                ]
+              },
+              {
+                "description_value": [
+                  "143.56",
+                  "154.62",
+                  "165.66",
+                  "176.71",
+                  "187.75",
+                  "198.81",
+                  "209.85",
+                  "220.9",
+                  "231.94",
+                  "243"
+                ]
+              },
+              {
+                "description_value": [
+                  "29.54",
+                  "31.81",
+                  "34.09",
+                  "36.36",
+                  "38.63",
+                  "40.91",
+                  "43.18",
+                  "45.45",
+                  "47.73",
+                  "50"
+                ]
+              },
+              {
+                "description_value": [
+                  "15",
+                  "15",
+                  "15",
+                  "15",
+                  "15",
+                  "15",
+                  "15",
+                  "15",
+                  "15",
+                  "15"
+                ]
+              },
+              {},
+              {},
+              {},
+              {}
+            ],
+            "prefer_target_condition": "None",
+            "info_description_localkey": "Burst Skill",
+            "after_use_function_id_list": [147430106, 147430105],
+            "after_hurt_function_id_list": [0],
+            "before_use_function_id_list": [
+              147430102, 147430103, 147430101, 147430104
+            ],
+            "before_hurt_function_id_list": [0],
+            "prefer_target_condition_arena": "None"
+          }
+        },
+        "statScaling": {
+          "grow_grade": 447402,
+          "grade_core_id": 1,
+          "stat_enhance_id": 5303,
+          "stat_enhance_detail": {
+            "id": 5303,
+            "core_hp": 200,
+            "grade_hp": 3000,
+            "core_attack": 200,
+            "grade_ratio": 200,
+            "core_defence": 200,
+            "grade_attack": 20,
+            "grade_defence": 100,
+            "core_bio_resist": 0,
+            "grade_bio_resist": 0,
+            "core_metal_resist": 0,
+            "core_energy_resist": 0,
+            "grade_metal_resist": 0,
+            "grade_energy_resist": 0
+          }
+        },
+        "element": {
+          "element_id": [200001],
+          "element_details": [
+            {
+              "id": 200001,
+              "element": "Water",
+              "group_id": 5000002,
+              "element_icon": "icn_element_water",
+              "weak_element_id": 400001,
+              "element_desc_localekey": "Injects Code: P.S.I.D. to all fire-type enemies, dealing 10% additional damage.",
+              "element_name_localekey": "Water",
+              "element_code_name_localekey": "Code: P.S.I.D."
+            }
+          ]
+        },
+        "piece": {
+          "piece_id": 5100474,
+          "piece_detail": {
+            "id": 5100474,
+            "class": "Attacker",
+            "order": 47400,
+            "use_id": 0,
+            "use_type": "None",
+            "item_rare": "SSR",
+            "item_type": "Piece",
+            "stack_max": 9999999,
+            "use_value": 0,
+            "corporation": "PILGRIM",
+            "resource_id": 474,
+            "item_sub_type": "CharacterPiece",
+            "name_localkey": "Dorothy: Goddess's Spare Body",
+            "use_limit_count": false,
+            "inventory_filter": ["etc"],
+            "description_localkey": "Used for a Nikke's Limit Break.\nSpare Bodies for a fully enhanced Nikke will be converted into Body Labels."
+          }
+        },
+        "meta": {
+          "id": 447401,
+          "class": "Supporter",
+          "order": 10174,
+          "name_code": 5191,
+          "corporation": "PILGRIM",
+          "resource_id": 474,
+          "name_localkey": "Dorothy: Goddess",
+          "original_rare": "SSR",
+          "critical_ratio": 1500,
+          "category_type_1": "None",
+          "category_type_2": "None",
+          "category_type_3": "None",
+          "critical_damage": 15000,
+          "eff_category_type": "Walk",
+          "eff_category_value": 0
+        }
+      },
+      "generatorSupported": false,
+      "simSupported": true,
+      "baseStats": {
+        "hp": 15000,
+        "atk": 500,
+        "def": 86,
+        "core": {
+          "hp": 200,
+          "atk": 200,
+          "def": 200
+        },
+        "grade": {
+          "hp": 3000,
+          "atk": 20,
+          "def": 100,
+          "ratio": 200
+        },
+        "critRate": 15,
+        "maxLevel": 1400,
+        "critDamage": 150,
+        "resourceId": 474
       }
     },
     "dorothy-serendipity": {
@@ -74141,10 +74706,16 @@
       "releaseDate": null,
       "burstGaugePerShot": 0.05,
       "treasure": false,
+      "nicknames": ["xquiry", "quirybr"],
       "skills": {
         "skill1": "■ Activates at the start of battle. Affects self.\nBlurry Vision: Fixes critical rate at 15%. This effect is continuous and cannot be removed.\n■ Activates when the stage target appears. Affects self.\nCancels Blurry Vision.\nClear Vision: Fixes critical rate at 30%. This effect is continuous and cannot be removed.\n■ Activates when Full Burst ends and when the skill user is revived if the stage target is on the battlefield. Affects self.\nCancels Blurry Vision.\nCancels Clearer Vision.\nClear Vision: Fixes critical rate at 30%. This effect is continuous and cannot be removed.\n■ Activates after landing 100 normal attacks while in the Blurry Vision state. Affects 1 random enemy unit.\nDeals 200% of final ATK as damage.\n■ Activates after landing 100 normal attacks while not in the Blurry Vision state. Affects the enemy unit nearest to the crosshair.\nDeals 200% of final ATK as damage.",
         "skill2": "■ Activates at the start of battle. Affects self.\nATK ▲ 42% continuously.\n■ Activates when Clear Vision takes effect. Affects self.\nElemental Advantage Attack Damage ▲ 66% continuously.",
         "burst": "■ Affects self.\nAttack Damage ▲ 70% for 10 sec.\n■ Activates when this unit is in the Clear Vision state. Affects self.\nCancels Clear Vision.\nClearer Vision: Fixes critical rate at 100%. This effect is continuous and cannot be removed.\n■ Affects all enemies.\nDeals 500% of final ATK as Burst Skill damage.\n■ Activates when this unit is in the Clearer Vision state. Affects the enemy unit nearest to the crosshair.\nDeals 200% of final ATK as damage. Attacks repeatedly 10 times."
+      },
+      "skillCooldownsSec": {
+        "skill1": null,
+        "skill2": null,
+        "burst": 40
       },
       "role": {
         "weapon": {

@@ -28,7 +28,7 @@
 | Primitive | Users | Enacted on |
 | --- | --- | --- |
 | `adjacentAlly` | 1 | belorta-pumpkin-witch |
-| `advantageVs` | 2 | rapi-red-hood, sugar |
+| `advantageVs` | 3 | dorothy-goddess, rapi-red-hood, sugar |
 | `alliesInStatus` | 1 | rapunzel-sanctuary |
 | `alliesLowestAtk` | 1 | liberalio |
 | `alliesLowestHp` | 10 | blanc, ether, mary, misato, naga, pascal, pepper, poli, … |
@@ -79,12 +79,12 @@
 | `highestAllyAtkPct` | 1 | guilty |
 | `highestAllyMaxHpPct` | 2 | quency, sin |
 | `hitCount` | 68 | 2b, ade, ade-agent-bunny, alice-wonderland-bunny, anne-miracle-fairy, ark-ranger-black, asuka-wille, blanc, … |
-| `hitRatePct` | 20 | anchor-innocent-maid, aria, asuka, chisato, dorothy-serendipity, drake, jill, leona, … |
+| `hitRatePct` | 21 | anchor-innocent-maid, aria, asuka, chisato, dorothy-goddess, dorothy-serendipity, drake, jill, … |
 | `hitsPerShot` | 36 _(char-data)_ | aigis, anis-sparkling-summer, arcana-fortune-mate, brid-silent-track, crow, dorothy-serendipity, drake, drake-great-villain, … |
 | `inFb` | 11 | clay, ether, eunhwa-tactical-upgrade, kurumi, mihara-bonding-chain, modernia, privaty-unkind-maid, soda-twinkling-bunny, … |
 | `instantInFb` | 1 | rapi-red-hood |
 | `instantReload` | 15 | alice-wonderland-bunny, arcana-fortune-mate, asuka-wille, diesel, drake-great-villain, eve, guillotine-winter-slayer, little-mermaid, … |
-| `interval` | 40 | ade, anis, brid, cinderella-crystal-wave, d, delta-ninja-thief, dolla, dorothy, … |
+| `interval` | 41 | ade, anis, brid, cinderella-crystal-wave, d, delta-ninja-thief, dolla, dorothy, … |
 | `lastBullet` | 19 | anchor, anis-sparkling-summer, aria, cinderella-crystal-wave, crow, dorothy, epinel, eunhwa, … |
 | `levelConst` | 7 | ada, arcana-fortune-mate, eve, prika, rapi-red-hood, red-hood, snow-white-heavy-arms |
 | `levelScale` | 18 | arcana-fortune-mate, asuka-wille, cinderella, ein, emilia, eve, guillotine-winter-slayer, liberalio, … |
@@ -128,7 +128,7 @@
 | `stun` | 2 | mast-romantic-maid, sky |
 | `swapGate` | 10 | eunhwa-tactical-upgrade, frima, laplace, laplace-ultimate-hero, moran, sin-swift-bunny, snow-white-heavy-arms, takina, … |
 | `swapped` | 8 | eunhwa-tactical-upgrade, frima, laplace, laplace-ultimate-hero, moran, snow-white-heavy-arms, takina, zwei |
-| `targetMaxHpPct` | 18 | 2b, belorta-pumpkin-witch, blanc, delta, diesel, folkwang, label, laplace-ultimate-hero, … |
+| `targetMaxHpPct` | 19 | 2b, belorta-pumpkin-witch, blanc, delta, diesel, dorothy-goddess, folkwang, label, … |
 | `targetStatus` | 10 | d-killer-wife, elegg, emma-tactical-upgrade, kurumi, marciana-marine-study, marian-queen, mast, phantom, … |
 | `teamAmmo` | 3 | cinderella-crystal-wave, elegg-boom-and-shock, little-mermaid |
 | `teamHas` | 4 | anchor-innocent-maid, blanc, eunhwa-tactical-upgrade, noir |

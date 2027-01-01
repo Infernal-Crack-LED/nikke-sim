@@ -127,6 +127,15 @@ Landed on branch `kit-autonomy-aigis-drake-great-villain` (nikke-sim) + `feat/bl
 - **aigis window:** the 652 f Papillon Heart durationSec drifts from "until Full Burst ends" under a
   Full-Burst extender; only matters if such a comp is graded.
 
+### NEW UNIT 2027-01-01 — dorothy-goddess follow-up (OPEN, owner measurement)
+
+- **Record first (dorothy-goddess, Dorothy: Goddess):** one focus recording counting her 243%-sized
+  damage popups after a single burst cast — the sim ships 5 hits on each of 10 one-second activations
+  (50 per cast, 12150%); every blind reviewer read 5 in total (1215%). A 10× swing on her burst damage;
+  under the shipped reading she deals about half the team's damage. The same footage times the
+  Expansive Armament Activated state (shipped 10 s). Owner review surface:
+  `scripts/kit-autonomy/manual-review/dorothy-goddess.md`; DECISIONS 2027-01-01.
+
 ### TREASURE SKILL-LEVEL SCALING — no per-level data source (OPEN, needs investigation)
 
 **19 units cannot scale their skill levels at all**, and it is a DATA gap, not an authoring one.

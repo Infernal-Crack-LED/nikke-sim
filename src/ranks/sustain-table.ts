@@ -345,6 +345,36 @@ export const SUSTAIN_TABLE: Record<string, SustainLine[]> = {
       zero: 'Ninjutsu IFAK stores HP recovery — storage pool, not direct sustain',
     },
   ],
+  'dorothy-goddess': [
+    {
+      slot: 'skill2',
+      kind: 'heal',
+      trigger: 'interval',
+      intervalSec: 10,
+      maxHpPct: 3.85,
+      ticks: 5,
+      targets: 5,
+      note: "every 10 sec, all allies, 3.85% of the skill user's final Max HP every second for 5 sec",
+    },
+    {
+      slot: 'skill2',
+      kind: 'heal',
+      trigger: 'interval',
+      intervalSec: 10,
+      maxHpPct: 0,
+      targets: 5,
+      zero: 'Stores excess healing (up to 25% of her Max HP, ×4) — overheal bank, no HP pool at scope lock',
+    },
+    {
+      slot: 'skill2',
+      kind: 'heal',
+      trigger: 'interval',
+      intervalSec: 20,
+      maxHpPct: 0,
+      targets: 1,
+      zero: 'Rebuilds destroyed cover — cover not modeled (boss deals no damage)',
+    },
+  ],
   emma: [
     {
       slot: 'skill1',

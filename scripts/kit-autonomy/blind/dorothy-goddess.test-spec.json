@@ -1,0 +1,86 @@
+{
+  "slug": "dorothy-goddess",
+  "model": "claude-opus-5",
+  "spec": [
+    {
+      "slot": "skill1",
+      "kitLine": "Hit Rate ▲ 22.37% continuously (self)",
+      "disposition": "FAITHFUL (⚑ Hit-Rate→core magnitude is measured-only)",
+      "assertion": "buffApply hitRatePct value 22.37 with a single targetSlug (herself) and casterIdx = her index; plus a totals counterfactual (effect dropped) showing her own damage strictly falls. RED under the nearest-wrong 'granted to allies' scope (a second targetSlug appears) and under 'authored but inert' (totals equal)."
+    },
+    {
+      "slot": "skill1",
+      "kitLine": "ATK ▲ 30% continuously (self)",
+      "disposition": "FAITHFUL",
+      "assertion": "atkPct 30 self-only; her total drops when removed AND teammates are byte-identical. RED under target=allies, and RED if the Expansive Armament grant were resolved off her LIVE ATK instead of staticAtk (teammates would move)."
+    },
+    {
+      "slot": "skill1",
+      "kitLine": "Max HP ▲ 30% continuously (self)",
+      "disposition": "FAITHFUL (offensively inert; kept for a future scaler)",
+      "assertion": "A flat-resolved maxHp grant (stat maxHpFlat) targeting only her, value > 0; removing it leaves every slug's total identical. RED if encoded as a damage stat, or if dropped entirely (no apply event)."
+    },
+    {
+      "slot": "skill1",
+      "kitLine": "Converts dmg to Elem Adv vs Wind",
+      "disposition": "FAITHFUL structurally / fixture-GATED behaviourally",
+      "assertion": "Exactly one advantageVs effect with element 'Wind' in the override, AND no elemAdvantageDamagePct buff is ever applied by her. RED under taxonomy-8's nearest-wrong (encoding the conversion as an elemental-advantage DAMAGE buff), which would inflate her damage against the fixture's Fire boss where the line does nothing."
+    },
+    {
+      "slot": "skill1",
+      "kitLine": "ATK ▲80% of user's ATK (Armament)",
+      "disposition": "FAITHFUL (⚑ the Expansive Armament window length is kit-silent; 10s inferred from burst Effect 1)",
+      "assertion": "casterAtkPct applications from her to all 4 allies (self included), all carrying one identical FLAT value > 500 and never the raw 80; no atkPct-80 apply exists. Gate proven twice: applications exceed 4 (so not battle-start-permanent) and are > 0 (so not a dead gate), and un-gating the block raises team damage. RED under atkPct-80 (target-scaled), under excludeSelf, under permanent uptime, and under a gate that never opens."
+    },
+    {
+      "slot": "skill2",
+      "kitLine": "Stores excess healing, 25%, 4 stacks",
+      "disposition": "UNMODELED (belongs in the override's unmodeled.skill2)",
+      "assertion": "it.skip — no HP pool and no excess-healing-store primitive exists; the payload is unobservable in v1."
+    },
+    {
+      "slot": "skill2",
+      "kitLine": "Restores HP 3.85%/sec for 5 sec",
+      "disposition": "FAITHFUL",
+      "assertion": "Structural: a heal effect with ticks 5, intervalSec 1, target allies (no excludeSelf), on an interval trigger of 10 sec in skill2 — the tick shape is not observable because the event log has no heal/recovery kind. Behavioural: removing the heal strictly reduces the number of buffApply events cast by OTHER units, proving it fires teammate on-recovery triggers (taxonomy 4). RED under 'heal is inert, skip it' and under a single instant heal (ticks 1)."
+    },
+    {
+      "slot": "skill2",
+      "kitLine": "Rebuilds cover with 100% HP",
+      "disposition": "GAP / UNMODELED",
+      "assertion": "it.skip — no cover model in v1; nothing in the engine can observe or consume a cover rebuild."
+    },
+    {
+      "slot": "burst",
+      "kitLine": "Expansive Armament Activated (self)",
+      "disposition": "FAITHFUL (⚑ state duration kit-silent)",
+      "assertion": "Proven indirectly via the S1-b gate tests: the ally ATK grant must appear only in repeating windows keyed to her own casts (count > 4, scaling with cast count) and must over-credit when un-gated. Trigger identity matters here — the state comes from her OWN burst block, so keying the grant to fullBurstEnter would fire on any team Full Burst and over-credit."
+    },
+    {
+      "slot": "burst",
+      "kitLine": "Attack Damage ▲40% for 10 sec (self)",
+      "disposition": "FAITHFUL",
+      "assertion": "attackDamagePct 40 applications all target herself; her total falls when removed while teammates stay byte-identical. Duration proven relatively: same-frame pairing with the ally 50% gives an expiresFrame delta of exactly 300 frames (15s − 10s). RED under a 40/50 fold, a shared duration, or an allies scope."
+    },
+    {
+      "slot": "burst",
+      "kitLine": "Every 1 sec, 243% ATK, 5 times",
+      "disposition": "FAITHFUL (⚑ first-tick phase t=1s vs t=0 is a convention)",
+      "assertion": "Her own burst-slot damage events number exactly 5 × (her cast count, re-derived from the self-40% applies), carry rangeApplied false (riders are force no-range), and at least one carries inFullBurst true (periodic riders take FB by TIMING). Removing the damage effects zeroes her burst bucket. RED under a folded single 1215% hit (count = casts), under a continuous DoT re-instanced per cast (count ≫ 5×casts, taxonomy 5), under rangeOk, and under a blanket noFb (the instant burst-cast exemption misapplied to a rider that lands across the FB window)."
+    },
+    {
+      "slot": "burst",
+      "kitLine": "Attack Damage ▲50% for 15 sec (allies)",
+      "disposition": "FAITHFUL",
+      "assertion": "attackDamagePct 50 applications cover all 4 slugs and number exactly 4 × casts; removing it lowers every damage-dealing teammate AND her own total (allies includes self). RED under excludeSelf, a self-only scope, or a fold with the 40%."
+    }
+  ],
+  "fixtures": "controlComp('dorothy-goddess', true) for all 10 runs (liter B1 / crown B2 / carry / helm B3, Fire boss, focus carry), with the fixed B3 kept because the burst chain needs it and helm's buffs confound nothing asserted here (every damage claim is a control-vs-counterfactual delta, never an absolute magnitude). CRITICAL ADJUSTMENT: dorothy-goddess is BURST II and would lose stage 2 to the fixture's fixed B2 on slot order, so every run patches her in-memory override with a burstFirst effect (target self, passive trigger) so she takes the first eligible stage-2 burst; the chain still completes through the fixed B3, so Full Burst still occurs. Her cast count is re-derived per run from her self-only Attack Damage +40% applications and asserted > 1, so a fixture that still fails to let her cast fails loudly instead of passing vacuously. Ten hoisted runs: base, and one each dropping hitRatePct / atkPct30 / maxHp / casterAtkPct80 / burst self-40 / burst ally-50 / all burst damage / the heal, plus one un-gating the Expansive Armament block. Stat-buff removals change no impact counts and therefore no burst gauge, which is what licenses the byte-identical-teammate assertions; the 243% rider removal DOES change gauge (5 fewer skill-damage impacts per cast), so no cross-unit identity is asserted against that run.",
+  "gaps": [
+    "it.skip: 'stores excess healing up to 25% of max HP, 4 stacks' — no HP pool in v1 and no excess-healing-store primitive; record verbatim in unmodeled.skill2.",
+    "it.skip: 'rebuilds destroyed cover at 100% HP' — no cover model; unobservable payload; record in unmodeled.skill2.",
+    "it.skip: 'Wind-Code conversion yields x1.10 vs a Wind boss' — controlComp pins a Fire boss and the harness exposes no documented lever to change the boss element, so only the inert case (no fabricated elemAdvantageDamagePct) is testable; the active case is fixture-gated.",
+    "NOT a skip but an open ⚑: the 'Expansive Armament Activated' state duration is nowhere in the kit text — 10 sec is inferred from Effect 1's window. The tests assert the grant is windowed and cast-keyed, but cannot pin 10 vs 15 sec; that needs footage or a driver note.",
+    "NOT a skip but a noted limitation: the heal's 5 ticks at 1-sec spacing are validated structurally, because the event log has no heal/recovery kind and buffApply carries no apply frame — only expiresFrame — so the per-tick cadence of a downstream consumer cannot be cleanly attributed."
+  ]
+}

@@ -650,43 +650,43 @@
       "ol": [
         {
           "label": "4× Max Ammo",
-          "gainPct": 57.78
+          "gainPct": 61.36
         },
         {
           "label": "3× Max Ammo + 1× Hit Rate",
-          "gainPct": 51.15
+          "gainPct": 52.83
         },
         {
           "label": "3× Max Ammo + 1× Crit Rate",
-          "gainPct": 51.07
+          "gainPct": 52.74
         },
         {
           "label": "3× Max Ammo + 1× Crit DMG",
-          "gainPct": 50.85
+          "gainPct": 52.51
         },
         {
           "label": "2× Max Ammo + 2× Hit Rate",
-          "gainPct": 39.81
+          "gainPct": 41.64
         },
         {
           "label": "2× Max Ammo + 1× Crit Rate + 1× Crit DMG",
-          "gainPct": 39.41
+          "gainPct": 41.18
         },
         {
           "label": "2× Max Ammo + 1× Crit Rate + 1× Hit Rate",
-          "gainPct": 39.16
+          "gainPct": 40.96
         },
         {
           "label": "2× Max Ammo + 2× Crit Rate",
-          "gainPct": 39.11
+          "gainPct": 40.88
         },
         {
           "label": "2× Max Ammo + 1× Crit DMG + 1× Hit Rate",
-          "gainPct": 38.96
+          "gainPct": 40.75
         },
         {
           "label": "2× Max Ammo + 2× Crit DMG",
-          "gainPct": 38.69
+          "gainPct": 40.46
         }
       ]
     },
@@ -856,43 +856,43 @@
       "ol": [
         {
           "label": "2× Max Ammo + 2× Charge Speed",
-          "gainPct": 21.62
-        },
-        {
-          "label": "2× Charge Speed + 1× Max Ammo + 1× Charge DMG",
-          "gainPct": 18.67
+          "gainPct": 23.76
         },
         {
           "label": "3× Charge Speed + 1× Max Ammo",
-          "gainPct": 18.63
+          "gainPct": 21.19
         },
         {
-          "label": "2× Charge Speed + 1× Max Ammo + 1× Crit Rate",
-          "gainPct": 18.6
-        },
-        {
-          "label": "2× Charge Speed + 1× Max Ammo + 1× Crit DMG",
-          "gainPct": 18.35
-        },
-        {
-          "label": "2× Max Ammo + 1× Charge Speed + 1× Charge DMG",
-          "gainPct": 17.95
-        },
-        {
-          "label": "2× Max Ammo + 1× Crit Rate + 1× Charge Speed",
-          "gainPct": 17.91
-        },
-        {
-          "label": "2× Max Ammo + 1× Crit DMG + 1× Charge Speed",
-          "gainPct": 17.66
+          "label": "2× Charge Speed + 1× Max Ammo + 1× Charge DMG",
+          "gainPct": 20.17
         },
         {
           "label": "4× Charge Speed",
-          "gainPct": 17.45
+          "gainPct": 20.13
+        },
+        {
+          "label": "2× Charge Speed + 1× Max Ammo + 1× Crit Rate",
+          "gainPct": 20.08
+        },
+        {
+          "label": "2× Charge Speed + 1× Max Ammo + 1× Crit DMG",
+          "gainPct": 19.82
         },
         {
           "label": "3× Charge Speed + 1× Charge DMG",
-          "gainPct": 16.65
+          "gainPct": 19.54
+        },
+        {
+          "label": "3× Charge Speed + 1× Crit Rate",
+          "gainPct": 19.54
+        },
+        {
+          "label": "3× Charge Speed + 1× Crit DMG",
+          "gainPct": 19.28
+        },
+        {
+          "label": "2× Max Ammo + 1× Charge Speed + 1× Charge DMG",
+          "gainPct": 18.01
         }
       ]
     },
@@ -1482,6 +1482,19 @@
         "tuned": false
       }
     },
+    "dorothy-goddess": {
+      "status": {
+        "tier": "MODEL_ONLY",
+        "tuned": false,
+        "unmodeled": {
+          "skill2": [
+            "Stores excess healing, up to 25% of the skill user's max HP. Stacks up to 4 times. This effect is continuous.",
+            "Restores HP equal to 3.85% of the skill user's final max HP every second for 5 sec. — magnitude only: the recovery CADENCE (every 10 sec, 5 ticks 1 sec apart) IS modeled (heal ticks:5 intervalSec:1, skill2 slot), which drives on-recovery consumers; the HP amount has no engine consumer (no HP pool), so the number is unmodeled.",
+            "■ Activates every 20 sec. Affects all allies whose cover has been destroyed.\nRebuilds cover with 100% HP."
+          ]
+        }
+      }
+    },
     "dorothy-serendipity": {
       "status": {
         "tier": "CALIBRATED",
@@ -1548,43 +1561,43 @@
       "ol": [
         {
           "label": "4× Hit Rate",
-          "gainPct": 24.43
+          "gainPct": 21.83
         },
         {
           "label": "3× Hit Rate + 1× Max Ammo",
-          "gainPct": 19.33
-        },
-        {
-          "label": "3× Hit Rate + 1× Crit Rate",
-          "gainPct": 18.15
-        },
-        {
-          "label": "3× Hit Rate + 1× Crit DMG",
-          "gainPct": 17.85
-        },
-        {
-          "label": "2× Hit Rate + 1× Max Ammo + 1× Crit Rate",
-          "gainPct": 13.84
-        },
-        {
-          "label": "2× Hit Rate + 1× Max Ammo + 1× Crit DMG",
-          "gainPct": 13.55
-        },
-        {
-          "label": "2× Hit Rate + 1× Crit Rate + 1× Crit DMG",
-          "gainPct": 12.81
-        },
-        {
-          "label": "2× Crit Rate + 2× Hit Rate",
-          "gainPct": 12.42
+          "gainPct": 20.91
         },
         {
           "label": "2× Max Ammo + 2× Hit Rate",
-          "gainPct": 11.87
+          "gainPct": 16.38
         },
         {
-          "label": "2× Crit DMG + 2× Hit Rate",
-          "gainPct": 11.86
+          "label": "2× Hit Rate + 1× Max Ammo + 1× Crit Rate",
+          "gainPct": 15.56
+        },
+        {
+          "label": "2× Hit Rate + 1× Max Ammo + 1× Crit DMG",
+          "gainPct": 15.26
+        },
+        {
+          "label": "3× Hit Rate + 1× Crit Rate",
+          "gainPct": 14.72
+        },
+        {
+          "label": "3× Max Ammo + 1× Hit Rate",
+          "gainPct": 14.69
+        },
+        {
+          "label": "2× Max Ammo + 1× Crit Rate + 1× Hit Rate",
+          "gainPct": 14.66
+        },
+        {
+          "label": "3× Hit Rate + 1× Crit DMG",
+          "gainPct": 14.43
+        },
+        {
+          "label": "2× Max Ammo + 1× Crit DMG + 1× Hit Rate",
+          "gainPct": 14.36
         }
       ]
     },
@@ -3914,43 +3927,43 @@
       "ol": [
         {
           "label": "4× Hit Rate",
-          "gainPct": 27.39
+          "gainPct": 25.2
         },
         {
           "label": "3× Hit Rate + 1× Max Ammo",
-          "gainPct": 21.3
+          "gainPct": 21.98
         },
         {
           "label": "3× Hit Rate + 1× Crit Rate",
-          "gainPct": 20.63
+          "gainPct": 19.7
         },
         {
           "label": "3× Hit Rate + 1× Crit DMG",
-          "gainPct": 20.33
-        },
-        {
-          "label": "2× Hit Rate + 1× Crit Rate + 1× Crit DMG",
-          "gainPct": 17.11
-        },
-        {
-          "label": "2× Max Ammo + 2× Hit Rate",
-          "gainPct": 17.05
+          "gainPct": 19.41
         },
         {
           "label": "2× Hit Rate + 1× Max Ammo + 1× Crit Rate",
-          "gainPct": 16.98
-        },
-        {
-          "label": "2× Crit Rate + 2× Hit Rate",
-          "gainPct": 16.7
+          "gainPct": 18.48
         },
         {
           "label": "2× Hit Rate + 1× Max Ammo + 1× Crit DMG",
-          "gainPct": 16.69
+          "gainPct": 18.18
+        },
+        {
+          "label": "2× Hit Rate + 1× Crit Rate + 1× Crit DMG",
+          "gainPct": 16.81
+        },
+        {
+          "label": "2× Max Ammo + 2× Hit Rate",
+          "gainPct": 16.79
+        },
+        {
+          "label": "2× Crit Rate + 2× Hit Rate",
+          "gainPct": 16.41
         },
         {
           "label": "2× Crit DMG + 2× Hit Rate",
-          "gainPct": 16.13
+          "gainPct": 15.84
         }
       ]
     },
@@ -4467,7 +4480,49 @@
             "Step 3 (Red Wolf): Expand Pierce range by 100% for 10 sec."
           ]
         }
-      }
+      },
+      "ol": [
+        {
+          "label": "2× Charge Speed + 2× Charge DMG",
+          "gainPct": 17.9
+        },
+        {
+          "label": "3× Charge DMG + 1× Charge Speed",
+          "gainPct": 16.69
+        },
+        {
+          "label": "3× Charge Speed + 1× Charge DMG",
+          "gainPct": 15.85
+        },
+        {
+          "label": "2× Charge Speed + 1× Crit Rate + 1× Charge DMG",
+          "gainPct": 15.49
+        },
+        {
+          "label": "2× Charge Speed + 1× Crit DMG + 1× Charge DMG",
+          "gainPct": 15.31
+        },
+        {
+          "label": "3× Charge DMG + 1× Max Ammo",
+          "gainPct": 14.96
+        },
+        {
+          "label": "4× Charge Speed",
+          "gainPct": 14.76
+        },
+        {
+          "label": "2× Charge DMG + 1× Max Ammo + 1× Charge Speed",
+          "gainPct": 14.6
+        },
+        {
+          "label": "2× Charge Speed + 1× Max Ammo + 1× Charge DMG",
+          "gainPct": 14.49
+        },
+        {
+          "label": "2× Charge DMG + 1× Crit Rate + 1× Charge Speed",
+          "gainPct": 14.34
+        }
+      ]
     },
     "rei-ayanami": {
       "status": {
@@ -4826,43 +4881,43 @@
       "ol": [
         {
           "label": "2× Max Ammo + 2× Charge DMG",
-          "gainPct": 14.38
+          "gainPct": 14.05
         },
         {
           "label": "2× Max Ammo + 1× Crit Rate + 1× Crit DMG",
-          "gainPct": 14.12
+          "gainPct": 13.79
         },
         {
           "label": "2× Max Ammo + 1× Crit Rate + 1× Charge DMG",
-          "gainPct": 14.1
-        },
-        {
-          "label": "2× Max Ammo + 1× Crit DMG + 1× Charge DMG",
-          "gainPct": 13.85
-        },
-        {
-          "label": "2× Max Ammo + 2× Crit Rate",
           "gainPct": 13.77
         },
         {
-          "label": "2× Charge Speed + 1× Max Ammo + 1× Charge DMG",
-          "gainPct": 13.6
+          "label": "2× Max Ammo + 1× Crit DMG + 1× Charge DMG",
+          "gainPct": 13.52
         },
         {
-          "label": "2× Charge Speed + 1× Max Ammo + 1× Crit Rate",
-          "gainPct": 13.4
+          "label": "2× Max Ammo + 2× Crit Rate",
+          "gainPct": 13.44
         },
         {
           "label": "2× Max Ammo + 2× Charge Speed",
-          "gainPct": 13.3
+          "gainPct": 12.97
         },
         {
           "label": "2× Max Ammo + 2× Crit DMG",
-          "gainPct": 13.28
+          "gainPct": 12.95
         },
         {
-          "label": "2× Charge Speed + 1× Max Ammo + 1× Crit DMG",
-          "gainPct": 13.15
+          "label": "3× Max Ammo + 1× Charge Speed",
+          "gainPct": 12.71
+        },
+        {
+          "label": "3× Max Ammo + 1× Charge DMG",
+          "gainPct": 12.32
+        },
+        {
+          "label": "3× Max Ammo + 1× Crit Rate",
+          "gainPct": 12.01
         }
       ]
     },
@@ -5378,44 +5433,44 @@
       },
       "ol": [
         {
-          "label": "3× Charge DMG + 1× Max Ammo",
-          "gainPct": 18.61
-        },
-        {
-          "label": "2× Charge Speed + 1× Max Ammo + 1× Charge DMG",
-          "gainPct": 18.06
-        },
-        {
-          "label": "2× Charge DMG + 1× Max Ammo + 1× Charge Speed",
-          "gainPct": 17.27
-        },
-        {
-          "label": "4× Charge DMG",
-          "gainPct": 17.26
-        },
-        {
-          "label": "3× Charge Speed + 1× Max Ammo",
-          "gainPct": 17.14
-        },
-        {
           "label": "2× Max Ammo + 2× Charge DMG",
-          "gainPct": 16.81
+          "gainPct": 27.26
         },
         {
-          "label": "2× Max Ammo + 2× Charge Speed",
-          "gainPct": 16.73
+          "label": "3× Max Ammo + 1× Charge DMG",
+          "gainPct": 26.04
         },
         {
-          "label": "3× Charge DMG + 1× Charge Speed",
-          "gainPct": 16.48
+          "label": "3× Charge DMG + 1× Max Ammo",
+          "gainPct": 25.68
         },
         {
           "label": "2× Max Ammo + 1× Charge Speed + 1× Charge DMG",
-          "gainPct": 16.09
+          "gainPct": 25.53
         },
         {
-          "label": "2× Charge DMG + 1× Max Ammo + 1× Crit Rate",
-          "gainPct": 15.57
+          "label": "2× Max Ammo + 2× Charge Speed",
+          "gainPct": 24.99
+        },
+        {
+          "label": "2× Max Ammo + 1× Crit Rate + 1× Charge DMG",
+          "gainPct": 23.81
+        },
+        {
+          "label": "2× Max Ammo + 1× Crit DMG + 1× Charge DMG",
+          "gainPct": 23.59
+        },
+        {
+          "label": "3× Max Ammo + 1× Charge Speed",
+          "gainPct": 23.53
+        },
+        {
+          "label": "2× Charge Speed + 1× Max Ammo + 1× Charge DMG",
+          "gainPct": 23.49
+        },
+        {
+          "label": "4× Max Ammo",
+          "gainPct": 23.28
         }
       ]
     },

@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-04T14:36:25.413Z",
+  "syncedAt": "2027-01-01T14:00:13.907Z",
   "source": "bakery-bot DB nikke_characters.sheet_data (community Tsareena build sheet)",
   "units": {
     "ada": {
@@ -241,8 +241,8 @@
       }
     },
     "chisato": {
-      "priority": "PvE Low Priority",
-      "annotations": ["C"],
+      "priority": null,
+      "annotations": [],
       "build": {
         "skillLevels": "10/10/10",
         "cube": "Resilience · Bastion · Destruction",
@@ -751,7 +751,7 @@
       }
     },
     "naga": {
-      "priority": "PvE Low Priority",
+      "priority": null,
       "annotations": [],
       "build": {
         "skillLevels": "10/7+/7+",
@@ -884,6 +884,23 @@
         "burstGen": "Auto: Medium Manual: Medium",
         "pairWith": "Yukiko",
         "notes": "Huge atk buffs and high distributed damage when paired with Yukiko. Atk buffs are not the best buff for her."
+      }
+    },
+    "quiry-blind-rudolph": {
+      "priority": "PvE Low Priority",
+      "annotations": ["L"],
+      "build": {
+        "skillLevels": "10/10/10",
+        "cube": "Resilience · Bastion",
+        "overloadMinimum": "4x Elemental",
+        "overloadIdeal": "4x Element · 4x Attack · 2x Ammo · 2x Crit Damage",
+        "overloadGear": "Yes",
+        "overloadLevelFive": "Yes",
+        "levelDoll": "Yes",
+        "endgameUses": "Solo Raid · Elysion Tower",
+        "burstGen": "Auto: Low Manual: Low",
+        "pairWith": null,
+        "notes": null
       }
     },
     "rapi-red-hood": {
@@ -1125,8 +1142,8 @@
       }
     },
     "takina": {
-      "priority": "PvE Low Priority",
-      "annotations": ["C"],
+      "priority": null,
+      "annotations": [],
       "build": {
         "skillLevels": "10/10/7+",
         "cube": "Highest Level · Resilience · Destruction",
