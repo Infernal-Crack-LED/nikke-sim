@@ -3,7 +3,8 @@
   "caveats": [
     "burst Effect 2 HIT COUNT (⚑ structural reading, the load-bearing magnitude of her kit): 'Activates every 1 sec … Attacks 5 times' is modeled as 5 hits of 243% on EVERY 1-second activation across the 10-second state (10 × 1215% = 12150% per cast) — the template little-mermaid's 'Activates every 1 sec … Attacks sequentially 4 times' carries (4 hits per activation, footage-validated on that unit). The alternative reading, 5 activations in total (5 × 243% = 1215% per cast, the periodic effect stopping after 5 sec), is ten times smaller. Estimate: 12150% per cast (shipped) vs 1215%. Recipe: a dorothy-goddess focus recording — count her 243%-sized damage popups after one burst cast: 50 vs 5 is unmistakable. Tier: MEASUREMENT-GATED.",
     "Expansive Armament Activated DURATION (⚑): the state's own duration is not stated in the kit; it is read off Effect 1's 'for 10 sec', which bounds both the all-allies ATK ▲ 80% of her ATK window and the number of Effect 2 ticks (10). Estimate: 10 sec (shipped). Recipe: footage — time the ally ATK-up icon / her 1-per-second damage popups after a cast. Tier: MEASUREMENT-GATED.",
-    "burst Effect 2 first-tick phase: the first tick lands 1 sec after her cast (dot convention), not on the cast frame. A tick at the cast frame would land before Full Burst opens and miss the +50% major; the convention puts all ten ticks inside Full Burst."
+    "burst Effect 2 first-tick phase: the first tick lands 1 sec after her cast (dot convention), not on the cast frame. A tick at the cast frame would land before Full Burst opens and miss the +50% major; the convention puts all ten ticks inside Full Burst.",
+    "burst Effect 2 AGGREGATION: each 1-second activation's 5 × 243% is one 1215% instance, so in seeded Monte Carlo runs (cfg.seed) the five hits share one crit roll — expected value is unchanged, per-run variance is wider than five independent rolls."
   ],
   "unmodeled": {
     "skill1": [],
